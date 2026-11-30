@@ -156,318 +156,291 @@ function mv(m){ // ranking movement: '+2' up (green), '-1' down (red), '0' none,
  var up=n>0;return '<span style="font-size:9px;font-weight:800;color:'+(up?'var(--green)':'var(--red)')+'">'+(up?'▲':'▼')+Math.abs(n)+'</span>';}
 
 /*DATA_START*/
-var BUILT='2026-11-17T21:30:00-06:00';
-var WEEKLABEL='Week 11 complete &mdash; Indiana 27, USC 13; Oregon 31, Michigan 7; Texas 22, LSU 21; Tennessee 22, Texas A&amp;M 7; Oklahoma 24, Ole Miss 17 &middot; Week 12: three Pool Matchups, Sat Nov 21';
-var RANK_SRC='The Top 25 shown is the third CFP Selection Committee ranking of 2026 (released Tuesday Nov 17), with records through Week 11. Movement is vs the second committee ranking (Nov 10). The next ranking comes out Tuesday Nov 24.';
+var BUILT='2026-11-30T15:30:00-06:00';
+var WEEKLABEL='Week 13 complete &mdash; Texas 16, Texas A&amp;M 6; Ohio State 45, Michigan 0; Indiana 41, Purdue 14; Auburn 30, Alabama 23; Iowa State 38, Kansas State 20 &middot; Title week: Texas vs Georgia (SEC, Pool Matchup), Dec 4-5';
+var RANK_SRC='The Top 25 shown is the fourth CFP Selection Committee ranking of 2026 (released Tuesday Nov 24), with records through Week 12. It does not reflect rivalry week, when No. 6 Alabama, No. 9 UCLA and No. 12 Oregon all lost. Movement is vs the third committee ranking (Nov 17). The fifth ranking comes out Tuesday Dec 1; the final ranking and the field are set Sunday Dec 6.';
 /* Stat strip: tile 0 is the current week's kickoff (date/label, same cyan slot as
    the old "Week 0 final" tile); tiles 1-3 are LIVE COUNTS filled in after DATA_END
    (drafted teams ranked / this week's pool matchups / drafted teams in the CFP field). */
 var STAT=[
- ['Nov 21','Week 12 kickoff','var(--cyan)']
+ ['Dec 4','Title week kickoff','var(--cyan)']
+];
+/* Featured-games strip (Summary, top). TITLE_WEEK_LABEL is its heading; each tile: title (optional, else
+   '<conf> Championship'), a/b = teams in display order, id = the pool-model game (an ESPN game id in
+   POOL_GAMES, or a CFP bracket slot id like 'F1' after Selection Day; leave it out for non-playoff bowls),
+   when/where/line/stakes = text. Ranks and records come from AP25 and POOL_TEAMS. Empty array = no strip.
+   From the Dec 6 refresh on this becomes 'Bowl Season' (see PROJECT.md). This week: the four Power 4 title
+   games; kickoffs, TV and lines are DraftKings/ESPN via ESPN's scoreboard feed, pulled Monday Nov 30. */
+var TITLE_WEEK_LABEL='Championship Week';
+var TITLE_WEEK=[
+ {id:'401869545',conf:'SEC',a:'Texas',b:'Georgia',when:'Sat Dec 5 &middot; 3:00pm CT &middot; ABC',where:'Atlanta',line:'Georgia -9.5',
+  stakes:'SEC title and automatic bid. Both were in the Nov 24 field, and the AP expects Texas to reach the CFP even with a loss.'},
+ {id:'401869533',conf:'Big 12',a:'Texas Tech',b:'Utah',when:'Fri Dec 4 &middot; 7:00pm CT &middot; ABC',where:'Arlington',line:'Utah -2.5',
+  stakes:'Big 12 title and automatic bid. Utah is the last unbeaten FBS team; Texas Tech was No. 11 and in the Nov 24 field.'},
+ {id:'401858318',conf:'ACC',a:'Wake Forest',b:'Miami',when:'Sat Dec 5 &middot; 11:00am CT &middot; ABC',where:'Charlotte',line:'Miami -3.5',
+  stakes:'ACC title and automatic bid. Both were in the Nov 24 field; Miami won the September meeting 33-20.'},
+ {id:'401869534',conf:'Big Ten',a:'Indiana',b:'UCLA',when:'Sat Dec 5 &middot; 7:00pm CT &middot; Fox',where:'Indianapolis',line:'Indiana -14',
+  stakes:'Big Ten title and automatic bid. Indiana (No. 14) was outside the Nov 24 field and gets in with a win; UCLA was the projected Big Ten champion.'}
 ];
 /* Summary spotlight panel: Iowa State (shared anchor) plus Indiana, Michigan, Colorado.
-   Deliberately NOT Penn State. [team, rank-or-null, 'W-L', blurb]. Ranks are the third CFP Committee ranking (Nov 17). */
+   Deliberately NOT Penn State. [team, rank-or-null, 'W-L', blurb]. Ranks are the fourth CFP Committee ranking (Nov 24).
+   Title-game line is DraftKings via ESPN's scoreboard feed, pulled Monday Nov 30. */
 var YOURTEAMS=[
- ['Iowa State',null,'5-5','Big 12 &middot; unranked &middot; beat Cincinnati 41-13; Aiden Flora ran for 216 yards and scored three touchdowns, all in the first quarter &middot; 3-4 in the Big 12, one win from bowl eligibility &middot; at UCF, Fri Nov 20 (5:00pm CT, FS1; UCF -2.5)'],
- ['Indiana',8,'9-1','Big Ten &middot; No. 8 in the Nov 17 CFP ranking and the 8 seed in the current field &middot; beat No. 18 USC 27-13 as Grant Wilson made his first start (305 yards, 2 TD); Josh Hoover appeared healthy, and Curt Cignetti did not say who starts next &middot; 6-1 in the Big Ten &middot; at Washington, Sat Nov 21 (2:30pm CT, Peacock; Indiana -7.5)'],
- ['Michigan',null,'5-5','Big Ten &middot; unranked &middot; lost 31-7 at No. 16 Oregon; Tommy Carr and Bryce Underwood combined for 71 passing yards, and WR JJ Buchanan left with a shoulder injury &middot; 2-5 in the Big Ten, one win from bowl eligibility &middot; hosts unbeaten No. 4 UCLA, Sat Nov 21 (2:30pm CT, CBS; UCLA -3.5)'],
- ['Colorado',null,'4-6','Big 12 &middot; unranked &middot; beat No. 14 Houston 42-32 on Friday night, its first win over an AP top-15 team since 2007, with 249 rushing yards and five rushing TDs &middot; 2-5 in the Big 12; must win out to be bowl eligible &middot; at Cincinnati, Sat Nov 21 (11:00am CT, ESPN+; Cincinnati -3.5)']
+ ['Iowa State',null,'6-6','Big 12 &middot; unranked &middot; beat Kansas State 38-20 and is bowl eligible in Jimmy Rogers&rsquo; first season; Aiden Flora ran for 208 yards and 3 TD and leads the nation with 1,714 (AP) &middot; 4-5 in the Big 12 &middot; bowl assignment Sun Dec 6'],
+ ['Indiana',14,'10-2','Big Ten &middot; No. 14 in the Nov 24 CFP ranking &middot; beat Purdue 41-14 and reached the Big Ten title game when Washington beat Oregon &middot; 7-2 in the Big Ten &middot; vs No. 9 UCLA for the Big Ten title, Sat Dec 5 (7:00pm CT, Fox, Indianapolis; Indiana -14); a win means an automatic CFP bid'],
+ ['Michigan',null,'6-6','Big Ten &middot; unranked &middot; lost 45-0 at Ohio State in the Pool Matchup, Ohio State&rsquo;s largest winning margin in the rivalry&rsquo;s 122 games (AP) &middot; 3-6 in the Big Ten &middot; bowl assignment Sun Dec 6'],
+ ['Colorado',null,'5-7','Big 12 &middot; unranked &middot; beat UCF 47-28 in its finale with 306 rushing yards &middot; 3-6 in the Big 12; season over &middot; Deion Sanders says he wants to come back (AP)']
 ];
 /* AP25 (variable name kept for the renderers): from Nov 3 this holds the CFP Selection Committee Top 25.
-   The third committee ranking (Tue Nov 17), per ESPN's rankings feed ("Playoff Committee Rankings",
-   CFP Rankings Week 12), cross-checked team by team against NCAA.com's Nov 17 bracket story (identical order
-   and records). Records are through Week 11. Movement is vs the Nov 10 committee ranking. Dropped out:
-   LSU (21), Missouri (22), Oklahoma State (25). */
+   The fourth committee ranking (Tue Nov 24), per ESPN's rankings feed ("Playoff Committee Rankings", CFP
+   Rankings Week 13, core API), cross-checked against National Football Post's Nov 24 rankings table.
+   Records are through Week 12. Movement is vs the Nov 17 committee ranking. Dropped out: Kentucky (16),
+   Boise State (17), South Carolina (21). */
 var AP25=[
- [1,'Georgia','SEC','9-1','0'],[2,'Utah','Big 12','10-0','0'],[3,'Alabama','SEC','8-2','0'],
- [4,'UCLA','Big Ten','10-0','0'],[5,'Texas','SEC','8-2','+1'],[6,'Notre Dame','Ind','9-1','-1'],
- [7,'Miami','ACC','9-1','0'],[8,'Indiana','Big Ten','9-1','+1'],[9,'Tennessee','SEC','8-2','-1'],
- [10,'BYU','Big 12','8-2','0'],[11,'Wake Forest','ACC','9-1','+2'],[12,'Texas Tech','Big 12','9-1','0'],
- [13,'Oregon','Big Ten','7-3','+3'],[14,'Ohio State','Big Ten','7-3','+6'],[15,'Iowa','Big Ten','8-2','0'],
- [16,'Kentucky','SEC','7-3','-5'],[17,'Boise State','MW','9-1','+7'],[18,'USC','Big Ten','7-3','0'],
- [19,'Arizona','Big 12','7-3','+4'],[20,'Houston','Big 12','7-3','-6'],[21,'South Carolina','SEC','6-4','-4'],
- [22,'Oklahoma','SEC','6-4','NEW'],[23,'Louisville','ACC','7-3','NEW'],[24,'Florida','SEC','6-4','NEW'],
- [25,'Ole Miss','SEC','6-4','-6']
+ [1,'Georgia','SEC','10-1','0'],[2,'Utah','Big 12','11-0','0'],[3,'Texas','SEC','9-2','+2'],
+ [4,'Notre Dame','Ind','10-1','+2'],[5,'Tennessee','SEC','9-2','+4'],[6,'Alabama','SEC','9-2','-3'],
+ [7,'Miami','ACC','10-1','0'],[8,'Wake Forest','ACC','10-1','+3'],[9,'UCLA','Big Ten','10-1','-5'],
+ [10,'BYU','Big 12','9-2','0'],[11,'Texas Tech','Big 12','10-1','+1'],[12,'Oregon','Big Ten','8-3','+1'],
+ [13,'Iowa','Big Ten','9-2','+2'],[14,'Indiana','Big Ten','9-2','-6'],[15,'USC','Big Ten','8-3','+3'],
+ [16,'Arizona','Big 12','8-3','+3'],[17,'Oklahoma','SEC','7-4','+5'],[18,'Houston','Big 12','8-3','+2'],
+ [19,'Louisville','ACC','8-3','+4'],[20,'Florida','SEC','7-4','+4'],[21,'Ohio State','Big Ten','7-4','-7'],
+ [22,'Ole Miss','SEC','7-4','+3'],[23,'Missouri','SEC','7-4','NEW'],[24,'Washington','Big Ten','7-4','NEW'],
+ [25,'Nebraska','Big Ten','7-4','NEW']
 ];
-/* 12-team CFP field "if the season ended today," built from the committee's third ranking (Nov 17). 2026 rules
-   (NCAA.com): straight seeding, so the top 4 ranked teams get byes whether or not they win their conference;
-   automatic bids go to the ACC, Big 12, Big Ten and SEC champions plus the highest-ranked Group of 6 team.
-   Boise State (No. 17) is that team, so it takes the 12 seed and No. 12 Texas Tech is the first team out;
-   No. 11 Wake Forest is the last team in. The conference leaders (Georgia, Utah, UCLA, Miami/Wake Forest) are
-   all in the top 12. Seeds, byes and the four first-round pairings (5v12, 6v11, 7v10, 8v9) match NCAA.com's
-   Nov 17 bracket story exactly. */
+/* 12-team CFP field "if the season ended today," built from the committee's fourth ranking (Nov 24). 2026 rules:
+   straight seeding (top 4 ranked teams get byes); automatic bids for the ACC, Big 12, Big Ten and SEC champions
+   (projected here as the highest-ranked team in each) plus the highest-ranked Group of 6 team. No Group of 6
+   team is ranked; National Football Post's Nov 24 bracket gives the spot to Boise State, which the committee
+   named the top Group of 6 team, at the 12 seed, so No. 12 Oregon is the first team out. Seeds and pairings
+   match that NFP bracket. */
 var CFP={
- byes:[['Georgia','SEC &middot; CFP No. 1'],['Utah','Big 12 &middot; CFP No. 2'],['Alabama','SEC &middot; CFP No. 3'],['UCLA','Big Ten &middot; CFP No. 4']],
+ byes:[['Georgia','SEC &middot; CFP No. 1'],['Utah','Big 12 &middot; CFP No. 2'],['Texas','SEC &middot; CFP No. 3'],['Notre Dame','Ind &middot; CFP No. 4']],
  first:[
-  [5,'Texas','SEC',12,'Boise State','MW'],
-  [6,'Notre Dame','Ind',11,'Wake Forest','ACC'],
+  [5,'Tennessee','SEC',12,'Boise State','Pac-12'],
+  [6,'Alabama','SEC',11,'Texas Tech','Big 12'],
   [7,'Miami','ACC',10,'BYU','Big 12'],
-  [8,'Indiana','Big Ten',9,'Tennessee','SEC']
+  [8,'Wake Forest','ACC',9,'UCLA','Big Ten']
  ],
- note:'Built from the third CFP Selection Committee ranking (Tuesday Nov 17, 2026), as if the season ended today. The top four are unchanged: Georgia, Utah, Alabama and UCLA, and Utah and UCLA are still unbeaten. Texas and Notre Dame swapped at 5 and 6, and Indiana and Tennessee swapped at 8 and 9. Kentucky fell from 11 to 16 after losing to Florida, so Wake Forest is the last team in at No. 11 and Texas Tech is the first team out at No. 12. The top 4 ranked teams get byes; seeds 5-12 play the first round on campus Dec 18-19, and the higher seed hosts. Automatic bids go to the four Power 4 champions and the highest-ranked Group of 6 team, which right now is No. 17 Boise State. Seven drafted teams are in: Georgia, Alabama, Texas, Notre Dame, Miami, Indiana and Tennessee. Tennessee at Indiana would be a first-round Pool Matchup. The next ranking comes out Tuesday Nov 24.'
+ note:'Built from the fourth CFP Selection Committee ranking (Tuesday Nov 24, 2026), as if the season ended today; it does not reflect rivalry week. Projected champions: Georgia (SEC), Utah (Big 12), Miami (ACC) and UCLA (Big Ten). No Group of 6 team is ranked, so Boise State, which the committee named the top Group of 6 team, takes the 12 seed (National Football Post), and No. 12 Oregon is the first team out. Since then, No. 6 Alabama lost to Auburn, No. 9 UCLA lost 45-10 to USC, and No. 12 Oregon lost to Washington. The title games are set: Georgia vs Texas (SEC), Utah vs Texas Tech (Big 12), Miami vs Wake Forest (ACC) and UCLA vs Indiana (Big Ten). Indiana (No. 14) is outside this field and gets in with a win. Seven drafted teams are in this version of the field: Georgia, Texas, Notre Dame, Tennessee, Alabama, Miami and Texas Tech. The fifth ranking comes out Tuesday Dec 1; the field is set Sunday Dec 6.'
 };
-/* Heisman: BetMGM, per SportsBettingDime's post-Week 11 odds story (Nov 15; "Heisman odds from BetMGM as of
-   November 15"). "Was" numbers are the previous week's BetMGM prices from the same story's table. Stat lines
-   are from the ESPN box scores and AP game stories. */
+/* Heisman: BetMGM, per SportsBettingDime's post-Week 13 odds story ("Odds from BetMGM as of Nov. 28", last
+   week's prices from its Nov 22 story). Smith's price is the story's "roughly -5000" (1.02 decimal). Stat lines
+   are from the ESPN box scores; Dampier's 29 rushing yards are the box-score figure (SI had 31). */
 var HEIS=[
- [1,'Jeremiah Smith','Ohio State','WR','-182 (was +400) &mdash; 11 catches for 117 yards and a TD in the 28-19 win over Northwestern; became the Big Ten&rsquo;s career receiving-yards leader (AP); at Nebraska next'],
- [2,'Darian Mensah','Miami','QB','+350 (was +350) &mdash; 30-of-41 for 382 yards and a TD in the 36-25 win over Duke, his former school; hosts Virginia Tech'],
- [3,'Devon Dampier','Utah','QB','+500 (was +1500) &mdash; 204 passing yards and 2 TD plus 100 rushing yards and 2 TD in the 40-39 win at Arizona, including the 70-yard go-ahead TD pass; Utah is 10-0'],
- [4,'CJ Carr','Notre Dame','QB','+1000 (was +120) &mdash; 20-of-28 for 217 yards, 2 TD and 1 INT in the 41-7 win over Boston College; hosts SMU in a Pool Matchup'],
- [5,'Gunner Stockton','Georgia','QB','+2000 (was +1500) &mdash; 18-of-24 for 252 yards and a TD, plus a TD run, in the 48-21 win over Missouri'],
- [6,'Drew Mestemaker','Oklahoma State','QB','+3000 (was +2000) &mdash; 277 yards, 1 TD and 2 INT in the 52-27 loss to Texas Tech'],
- [7,'Keelon Russell','Alabama','QB','+4000 (was +2000) &mdash; 22-of-33 for 217 yards, 3 TD and 1 INT in the 21-6 win at Vanderbilt, playing on his injured ankle']
+ [1,'Jeremiah Smith','Ohio State','WR','about -5000 (was -556) &mdash; 8 catches for 90 yards and 3 TD in the 45-0 win over Michigan; his 20th TD catch broke Desmond Howard&rsquo;s Big Ten record. 94 catches for 1,572 yards this season'],
+ [2,'Devon Dampier','Utah','QB','+2000 (was +700) &mdash; 17-of-21 for 393 yards and 5 TD, plus 29 rushing yards, in the 52-28 win over West Virginia; Utah is 12-0 and plays Texas Tech for the Big 12 title'],
+ [3,'Darian Mensah','Miami','QB','+3500 (was +1500) &mdash; 29-of-40 for 431 yards and 5 TD in the 45-11 win over Boston College; Miami plays Wake Forest for the ACC title'],
+ [4,'CJ Carr','Notre Dame','QB','+6600 (was +3000) &mdash; 15-of-23 for 269 yards, 3 TD and 1 INT, plus a 13-yard TD run, in the 52-17 win at Syracuse'],
+ [5,'Gio Lopez','Wake Forest','QB','+6600 (was +2500) &mdash; 13-of-22 for 216 yards and 2 TD, plus a rushing TD, in the 31-7 win over Duke'],
+ [6,'Gunner Stockton','Georgia','QB','+20000 (was +5000) &mdash; 20-of-26 for 233 yards and 4 TD, plus a 22-yard TD run, in the 63-0 win over Georgia Tech'],
+ [7,'Keelon Russell','Alabama','QB','+20000 (was +10000) &mdash; 19-of-31 for 216 yards, 1 TD and 1 INT, and lost a fumble, in the 30-23 loss to Auburn']
 ];
 /* Key Injuries Watch: [team, player, position, status ('out'|'doubt'|'watch'), note] across the drafted
-   teams. Monday Nov 16 update from the Week 11 AP game stories and ESPN box scores. The Week 12 conference
-   availability reports come out Wednesday and Thursday. Dropped because they played in Week 11: Alabama QB
-   Keelon Russell and CB Zabien Brown, Oregon WR Jeremiah McClellan (4 catches, 105 yards), Georgia RB Chauncey
-   Bowens, Florida QB Aaron Philo, Tennessee QB Faizon Brandon, Texas A&M WR Mario Craver. */
+   teams. Monday Nov 30 update from the Week 13 AP game stories and ESPN box scores. The title-week
+   availability reports have not come out yet. Dropped: players who played in Week 13 (Indiana RB Turbo
+   Richard, SMU QB Kevin Jennings, Alabama QB Keelon Russell, Oregon RB Brandon Smith), and entries for teams
+   whose seasons are over pending bowls with no news (Michigan, Texas A&M, Texas EDGE Colin Simmons - no update). */
 var INJURIES=[
- ['Miami','Malachi Toney','WR','out','High-ankle sprain in practice Nov 4, then surgery; missed the Duke game. Expected to miss the rest of the regular season; Miami hopes to have him back for the CFP (AP, CBS Sports). He has 73 catches for 1,027 yards and 13 TD'],
+ ['Georgia','Nate Frazier','RB','watch','Ankle; limped off in the first quarter against Georgia Tech. Kirby Smart said X-rays &ldquo;didn&rsquo;t show much&rdquo; (AP). Georgia plays Texas for the SEC title'],
+ ['Miami','Malachi Toney','WR','watch','Three weeks after high-ankle surgery, warmed up in full uniform against Boston College and watched from the sideline; Miami expects him back for the ACC title game (AP)'],
  ['Miami','Charmar Brown','RB','out','Out for the season'],
  ['Miami','Josh Moore','WR','out','Out for the season'],
- ['Ohio State','Julian Sayin','QB','out','Has not played since the Oct 17 win at Indiana and will likely miss the rest of the season (cleveland.com). Luke Fahey threw 3 TD passes against Northwestern'],
- ['Indiana','Josh Hoover','QB','watch','Appeared healthy and available against USC, but Grant Wilson started and threw for 305 yards and 2 TD; Curt Cignetti did not say whether Wilson stays the starter (AP)'],
- ['Indiana','Rolijah Hardy','LB','watch','Questionable for USC (back) and not in the box score; no update since'],
- ['Indiana','Turbo Richard','RB','out','Ruled out for USC; Indiana&rsquo;s leading rusher (745 yards, 6 TD). DE Kellan Wyatt and RG Joe Brunner were also out. No update for Washington yet'],
- ['Michigan','JJ Buchanan','WR','watch','Michigan&rsquo;s top receiver; left the Oregon game in the first half with an apparent shoulder injury and did not return (AP)'],
- ['Colorado','Isaac Wilson','QB','watch','Limped off with an apparent ankle injury in the third quarter against Houston, then returned (AP); Kaneal Sweetwyne scored on his first snap in relief'],
- ['Colorado','Naeten Mitchell','S','out','Out for Houston on the Big 12 report; started the first eight games. No update for Cincinnati yet'],
- ['Penn State','Carson Hansen','RB','watch','Left late in the second quarter against Minnesota after 126 yards and a TD; Matt Campbell said he was &ldquo;dinged up&rdquo; but should be okay (AP)'],
- ['Penn State','Koby Howard','WR','out','Out for Minnesota on the Big Ten report, along with LB Alex Tatsch, DT Alijah Carnell and CB Tyler Armstead (On3)'],
+ ['Tennessee','Faizon Brandon','QB','out','Helped off with an apparent knee injury in the first quarter at Vanderbilt and could not put weight on his left leg; the AP expects him to join Tennessee&rsquo;s list of season-ending injuries. Josh Heupel had no update'],
+ ['Tennessee','DeSean Bishop','RB','watch','The SEC&rsquo;s leading rusher (1,215 yards) sat out at Vanderbilt after being listed questionable (AP)'],
+ ['Florida','Aaron Philo','QB','watch','Left the Florida State game with an injury after going 9-of-12 for 127 yards; Jon Sumrall had no update (AP)'],
+ ['Notre Dame','Luke Talich','DB','watch','Hurt against SMU on Nov 21 and on crutches afterward (AP); no update found since. Notre Dame&rsquo;s next game is in the CFP'],
+ ['Ohio State','Julian Sayin','QB','out','Did not play against Michigan and has been out since Oct 17; Luke Fahey threw 3 TD passes'],
  ['Penn State','Max Granville','EDGE','out','Out for the season with an undisclosed injury'],
- ['Alabama','Cayden Jones','LB','out','Out for the season, Kalen DeBoer said'],
- ['Ole Miss','Kewan Lacy','RB','out','Shoulder; expected to miss the rest of the season (On3, via WTVA). He has not played since Oct 24 at Texas'],
- ['Oregon','Dante Moore','QB','out','Concussion; ruled out for the season (AP). Dylan Raiola has won three straight starts'],
- ['Oregon','Teitum Tuioti','OLB','watch','Ruled out for Michigan on Oregon&rsquo;s availability report (MLive); no update for Michigan State yet'],
- ['Oregon','Jordon Davison','RB','watch','Leg injury against Northwestern on Oct 31; not in the box score against Michigan, and no update found'],
- ['Florida','Vernell Brown III','WR','out','Right knee strain; missed his sixth straight game at Kentucky. S Bryce Thornton, LB Jaden Robinson and TE Evan Chieca were also out (WRUF)'],
- ['Iowa State','Caden Crawford','DE','out','Out for Oklahoma State on the Oct 31 Big 12 report, along with DT Ka&rsquo;Mori Moore and CB Beni Ngoyi; no newer report was found'],
- ['LSU','Whit Weeks','LB','watch','Questionable for Texas and not in the box score; no update since'],
+ ['Oregon','Dante Moore','QB','out','Concussion; ruled out for the season (AP)'],
+ ['Ole Miss','Kewan Lacy','RB','out','Shoulder; expected to miss the rest of the season'],
  ['LSU','Dashawn Spears','DB','out','Torn ACL against Ole Miss; out for the season'],
- ['Texas','Hollywood Smothers','RB','out','Out at LSU, with LT Trevor Goosby, TE Nick Townsend and EDGE Richard Wesley (Orangebloods); no update for Arkansas yet. EDGE Colin Simmons returned with 8 tackles'],
- ['Notre Dame','Drayk Bowen','LB','out','Ankle; listed out for Boston College, along with CB DJ McKinney and S Brauntae Johnson (On3, Nov 9). No update for SMU yet'],
- ['Texas A&amp;M','Terry Bussey','WR','out','Out for the season &mdash; hurt on the opening kickoff against Kentucky']
+ ['Alabama','Cayden Jones','LB','out','Out for the season, Kalen DeBoer said']
 ];
 /* Conference standings [team, confRecord, overall]. Source: ESPN's conference standings feed, pulled Monday
-   morning Nov 16 after all Week 11 games were final (including Ole Miss-Oklahoma on Sunday), cross-checked
-   against the Week 11 final scores. Teams are ordered by conference record as ESPN lists them. */
+   Nov 30 after the regular season ended, cross-checked against the Week 13 final scores. Teams are ordered by
+   conference record as ESPN lists them. Oklahoma is 6-3 in the SEC per ESPN (the AP story said 5-4). */
 var CONF={
- 'Big 12':[['Utah','7-0','10-0'],['Texas Tech','6-1','9-1'],['BYU','5-2','8-2'],['Houston','4-3','7-3'],['Arizona','4-3','7-3'],['Oklahoma State','4-3','6-4'],['Iowa State','3-4','5-5'],['Colorado','2-5','4-6']],
- 'SEC':[['Georgia','7-1','9-1'],['Alabama','6-2','8-2'],['Texas','5-2','8-2'],['Tennessee','5-2','8-2'],['Kentucky','5-3','7-3'],['Oklahoma','4-3','6-4'],['Florida','4-4','6-4'],['Ole Miss','4-4','6-4'],['LSU','3-4','6-4'],['Texas A&amp;M','1-6','4-6']],
- 'Big Ten':[['UCLA','7-0','10-0'],['Indiana','6-1','9-1'],['Oregon','5-2','7-3'],['Ohio State','5-2','7-3'],['USC','4-3','7-3'],['Penn State','3-4','6-4'],['Michigan','2-5','5-5']],
- 'ACC':[['Miami','7-0','9-1'],['Wake Forest','6-1','9-1'],['SMU','5-3','7-3'],['NC State','2-5','4-6']]
+ 'Big 12':[['Utah','9-0','12-0'],['Texas Tech','8-1','11-1'],['BYU','7-2','10-2'],['Houston','6-3','9-3'],['Arizona','6-3','9-3'],['Oklahoma State','6-3','8-4'],['Iowa State','4-5','6-6'],['Colorado','3-6','5-7']],
+ 'SEC':[['Georgia','8-1','11-1'],['Texas','7-2','10-2'],['Tennessee','7-2','10-2'],['Alabama','6-3','9-3'],['Oklahoma','6-3','8-4'],['Florida','5-4','8-4'],['Ole Miss','5-4','8-4'],['Kentucky','5-4','8-4'],['LSU','4-5','7-5'],['Texas A&amp;M','1-8','4-8']],
+ 'Big Ten':[['Indiana','7-2','10-2'],['Iowa','7-2','10-2'],['UCLA','7-2','10-2'],['USC','6-3','9-3'],['Oregon','6-3','8-4'],['Ohio State','6-3','8-4'],['Penn State','4-5','7-5'],['Michigan','3-6','6-6']],
+ 'ACC':[['Miami','9-0','11-1'],['Wake Forest','8-1','11-1'],['SMU','5-4','7-5'],['NC State','3-6','5-7']]
 };
-/* Lead story per PJ (Nov 16): Aiden Flora's game and season. Texas-LSU moved to the last Week 11 headline per PJ.
-   Same order in NEWS.stories. Flora's season line is from ESPN's athlete stats feed (2026: 185 car, 1,335 yds,
-   12 TD; passing 4/4, 85 yds, 2 TD), matching AP's 133.5-a-game and 4-for-4 figures. */
+/* Stories, Week 13. Scores, stat lines and records are from the ESPN box scores and standings feed;
+   narrative details are from the AP stories attached to the ESPN game summaries. Same order in NEWS.stories.
+   Lead stories per PJ (Nov 30): Aiden Flora's season first, then the possible Iowa State-Penn State bowl.
+   Flora's school-history rank uses the Iowa State single-season rushing list on Wikipedia (Troy Davis 2,185 in
+   1996 and 2,010 in 1995; Breece Hall 1,572 in 2020), not an official Iowa State source. The bowl story is a
+   CBS Sports projection (Nov 29), with context from Yahoo/Roundtable (Nov 29) and Cyclone Fanatic (Nov 30). */
 var STORIES=[
- ['Aiden Flora runs for 216','var(--cyan)','Iowa State',['Iowa State 41, Cincinnati 13: Aiden Flora ran 28 times for 216 yards and scored Iowa State&rsquo;s first three touchdowns, on runs of 11, 77 and 5 yards, all in the first quarter. He also threw a 37-yard pass to TE Vince Benetti','He ran 10 times for 125 yards in the first quarter alone; he and BYU&rsquo;s LJ Martin are the only players with three rushing TDs in a first quarter this season (AP)','His season: 185 carries for 1,335 yards (7.2 a carry, 133.5 a game) and 12 rushing TDs, plus 4-of-4 passing for 85 yards and 2 TD (ESPN). He has topped 200 yards three times and 180 in five games, and is averaging 206.3 over his last three (AP)','The former walk-on has Iowa State at 5-5, one win from bowl eligibility, with a Friday night game at UCF']],
- ['Indiana beats USC with its backup QB','var(--purple)','Indiana',['Cignatty&rsquo;s Indiana beat Push the Button&rsquo;s USC 27-13 in a Pool Matchup. Grant Wilson threw for 305 yards and 2 TD in his first start, with Josh Hoover apparently healthy (AP)','USC scored one touchdown in five red-zone trips, missed two field goals, and Jayden Maiava threw three interceptions, two in the fourth quarter']],
- ['Oregon and Tennessee take the other Pool Matchups','var(--purple)','Oregon',['Oregon 31, Michigan 7: Dylan Raiola threw for 341 yards and 4 TD, and Michigan&rsquo;s two quarterbacks combined for 71 passing yards. Block&rsquo;s Oregon has won three straight','Tennessee 22, Texas A&amp;M 7: Cooper Ranvier kicked five field goals, and A&amp;M was held to a season-low 179 yards (AP). NotGamblingNCAA won both of its Pool Matchups']],
- ['FAA ground stop pushes Ole Miss-Oklahoma to Sunday','var(--cyan)','Oklahoma',['A nationwide FAA ground stop on Friday scrambled team travel. Ole Miss did not reach Oklahoma until Saturday night, so the game moved to Sunday, and Oklahoma won 24-17 (AP)','Both teams belong to GoBuffs!. Oklahoma ran for 188 yards in rain and cold, and Isaiah Sategna III returned a punt 75 yards for a score; Oklahoma is bowl eligible at 6-4','Utah reached Tucson around noon on game day, the kickoff was pushed back three hours, and Utah won 40-39 at Arizona on Devon Dampier&rsquo;s 70-yard TD pass to Creed Whittemore with 2:25 left (AP)']],
- ['Colorado stuns No. 14 Houston','var(--green)','Colorado',['GoBuffs!&rsquo; Colorado scored 28 straight points after trailing 20-7 and won 42-32 on Friday night, its first win over an AP top-15 team since 2007 (AP)','Colorado ran for 249 yards, the most of the Deion Sanders era, with five rushing touchdowns: two by Richard Young and a 67-yarder by DeKalon Taylor (AP)','Colorado is 4-6 and must win its last two games to be bowl eligible']],
- ['Penn State routs Minnesota','var(--cyan)','Penn State',['Penn State 42, Minnesota 14: Rocco Becht threw 3 TD passes and ran for another; Penn State led 28-0 at halftime and is bowl eligible at 6-4']],
- ['Florida upsets Kentucky; the favorites roll','var(--green)','Florida',['Florida 21, No. 11 Kentucky 14: Aaron Philo, back as the starter, ran for 102 yards and the go-ahead TD. Florida is bowl eligible; Kentucky has lost two straight and fell out of the field, to No. 16','Georgia 48, Missouri 21; Notre Dame 41, Boston College 7; Miami 36, Duke 25; Alabama 21, Vanderbilt 6']],
- ['Elsewhere in the pool','var(--green)','Texas Tech',['Texas Tech 52, No. 25 Oklahoma State 27: Thomas Castellanos threw 4 TD passes, and Malcolm Simmons returned the opening kickoff 97 yards','Ohio State 28, Northwestern 19: Jeremiah Smith became the Big Ten&rsquo;s career receiving-yards leader and is the Heisman favorite again at -182','Wake Forest 49, SMU 7; Syracuse 34, NC State 31 on a touchdown with 48 seconds left']],
- ['Texas wins at the buzzer in Death Valley','var(--purple)','Texas',['NotGamblingNCAA&rsquo;s Texas beat plevas82&rsquo;s LSU 22-21 in a Pool Matchup when Arch Manning hit Raleek Brown for a 4-yard touchdown with 3 seconds left','LSU led 21-10 in the third quarter on Dilin Jones&rsquo; 44-yard run. Gianni Spetic kicked field goals of 41 and 50 yards, and Manning&rsquo;s last drive started at the Texas 42 with 2:19 left (AP)','Texas S Jelani McDonald intercepted Sam Leavitt three times; Manning also threw three interceptions. The loss all but ends LSU&rsquo;s CFP hopes (AP)']],
- ['Week 12: three Pool Matchups','var(--purple)','Tennessee',['LSU at Tennessee (LSU -1.5), Texas A&amp;M at Oklahoma (Oklahoma -7.5) and SMU at Notre Dame (Notre Dame -21), all Saturday Nov 21','Michigan hosts unbeaten UCLA, and Iowa State plays at UCF on Friday night','DraftKings lines as of Monday morning Nov 16']]
+ ['Aiden Flora&rsquo;s record-setting season','var(--gold)','Iowa State',['Iowa State 38, Kansas State 20: Flora ran for 208 yards and 3 TD, on runs of 8, 53 and 68 yards, with a career-high 297 all-purpose yards, and the win made Iowa State bowl eligible (AP)','His 1,714 rushing yards lead the nation, and his six touchdown runs of 60-plus yards this season are a Big 12 record. It was his fourth 200-yard game of the year (AP)','1,714 yards is the third-best season in Iowa State history, behind Troy Davis&rsquo; 2,185 (1996) and 2,010 (1995), and past Breece Hall&rsquo;s 1,572 (2020)','Jimmy Rogers, on the Heisman: &ldquo;Surely getting our vote here if he can be a finalist ... I don&rsquo;t know what more you can do but lead the country in rushing.&rdquo; Iowa State was picked last in the Big 12 and finished 6-6 in Rogers&rsquo; first season (AP)']],
+ ['A Campbell reunion? Iowa State vs Penn State','var(--purple)','Penn State',['CBS Sports&rsquo; post-rivalry-week projections put Iowa State against Fck Cancer!&rsquo;s Penn State in the Cactus Bowl in Tempe, Ariz., on Dec. 26. It is a projection, not a bid; bowls are announced Sunday Dec 6','Penn State coach Matt Campbell left Iowa State on Dec. 5, 2025, and Penn State added 24 Iowa State transfers in January (Yahoo/Roundtable). Rocco Becht would play his last college game against the school where his career started (Cyclone Fanatic)','A fan held a &ldquo;We Want Penn State&rdquo; sign at the Kansas State game, but a Cyclone Fanatic columnist says the matchup feels &ldquo;icky&rdquo; to many Iowa State fans','Penn State finished 7-5 and Iowa State 6-6. Yahoo/Roundtable says Penn State should be favored, and a loss would be an embarrassment for Campbell']],
+ ['Indiana is back in the Big Ten title game','var(--green)','Indiana',['Indiana 41, Purdue 14: Josh Hoover, in his first start since Oct. 31, threw for 284 yards and 3 TD, and Charlie Becker scored three times (AP)','About an hour later, Washington beat Oregon 33-27 in double overtime, which put Cignatty&rsquo;s Indiana in Indianapolis against UCLA on Sat Dec 5 (AP). Indiana was No. 14 in the Nov 24 ranking and outside the field; the Big Ten champion gets an automatic bid','Indiana is +1600 on FanDuel, up from +2500 a week ago, and a 14-point favorite over UCLA']],
+ ['Iron Bowl upset: Auburn 30, Alabama 23','var(--red)','Alabama',['Auburn won in Tuscaloosa for the first time since 2010 as a 14 1/2-point underdog; Byrum Brown ran for 127 yards and 2 TD and threw for another (AP)','Two fourth-quarter Alabama fumbles turned a 23-21 lead into a loss. Block&rsquo;s Alabama (9-3) was No. 6 and in the Nov 24 field; the AP says the loss probably knocked it out of the CFP','FanDuel moved Alabama from +500 to +2700 for the title (SI)']],
+ ['Pool Matchups: Texas and Ohio State win','var(--purple)','Texas',['Texas 16, Texas A&amp;M 6: NotGamblingNCAA&rsquo;s Longhorns clinched an SEC title-game spot on Gianni Spetic&rsquo;s three field goals and one Arch Manning TD pass, against Fck Cancer!&rsquo;s Aggies (AP)','Ohio State 45, Michigan 0: Fck Cancer!&rsquo;s Buckeyes beat Push the Button&rsquo;s Wolverines by the largest margin in the rivalry and shut them out for the first time since 1962 (AP)']],
+ ['Championship week: five drafted teams in four title games','var(--gold)','Georgia',['SEC (Pool Matchup): No. 3 Texas vs No. 1 Georgia, Sat Dec 5, 3:00pm CT, ABC (Georgia -9.5)','Big 12: No. 11 Texas Tech vs No. 2 Utah, Fri Dec 4, 7:00pm CT, ABC (Utah -2.5)','ACC: No. 8 Wake Forest vs No. 7 Miami, Sat Dec 5, 11:00am CT, ABC (Miami -3.5)','Big Ten: No. 14 Indiana vs No. 9 UCLA, Sat Dec 5, 7:00pm CT, Fox (Indiana -14)','DraftKings lines via ESPN, Monday Nov 30. The fifth CFP ranking is Tuesday Dec 1; the field is set Sunday Dec 6']],
+ ['Penn State rallies; Colorado finishes strong','var(--cyan)','Penn State',['Penn State 27, Maryland 26: Fck Cancer!&rsquo;s Nittany Lions came back from 23-3 down and won on Ryan Barker&rsquo;s 31-yard field goal with 2 seconds left (AP)','Colorado 47, UCF 28: GoBuffs!&rsquo; Buffaloes ran for 306 yards in their finale and finished 5-7 (AP)']],
+ ['Elsewhere in the pool','var(--green)','Georgia',['Georgia 63, Georgia Tech 0, the biggest rout in the rivalry (AP); Notre Dame 52, Syracuse 17; Miami 45, Boston College 11 (Darian Mensah: 431 yards, 5 TD); Texas Tech 48, TCU 27, clinching its Big 12 title-game spot','Tennessee 26, Vanderbilt 12; USC 45, No. 9 UCLA 10; Oklahoma 34, No. 23 Missouri 31 after trailing 20-0; Florida 26, Florida State 10; Ole Miss 41, Mississippi State 17; LSU 25, Arkansas 10','Losses: Washington 33, Oregon 27 (2OT), which kept Oregon out of the Big Ten title game; Stanford 35, SMU 34; North Carolina 35, NC State 6, which leaves NC State 5-7']],
+ ['Heisman: Smith at about -5000','var(--gold)','Ohio State',['Jeremiah Smith&rsquo;s three touchdowns against Michigan gave him the Big Ten record (20) and moved him from -556 to about -5000 at BetMGM. Devon Dampier (+2000) and Darian Mensah (+3500) drifted despite five-TD games. The ceremony is Dec. 12 (SI)']]
 ];
-/* RECAPS: eight full cards - the four Week 11 Pool Matchups (USC-Indiana, Michigan-Oregon, Texas-LSU,
-   Tennessee-Texas A&M), Ole Miss-Oklahoma (both GoBuffs!, played Sunday Nov 15 after the FAA ground stop) and the
-   always-covered Colorado, Iowa State and Penn State. Scores, scoring plays and stat lines come from the ESPN game
-   summaries (box score and scoring-play feeds); narrative details and quotes come from the AP game stories attached
-   to them. Where the AP story and the box score disagreed (USC-Indiana: Khobie Martin's carries, "Shazz Peterson";
-   Michigan-Oregon: "Da'Jaun Diggs", "Davion Hiter"; Minnesota's total yards), the box score was used. Ranks are the
-   Nov 10 CFP ranking (AP stories use AP poll ranks). */
-var RECAPS_INTRO='Eight full cards: all four Week 11 Pool Matchups (USC-Indiana, Michigan-Oregon, Texas-LSU and Tennessee-Texas A&amp;M), Ole Miss-Oklahoma (both GoBuffs! teams, played Sunday after the FAA ground stop), plus Houston-Colorado, Cincinnati-Iowa State and Minnesota-Penn State. Everything else is a compact line on the Drafters tab.';
+/* RECAPS: seven full cards - Indiana (Big Ten title-game berth), the two Week 13 Pool Matchups (Texas at
+   Texas A&M, Michigan at Ohio State), the Iron Bowl (Alabama), and the always-covered Iowa State, Penn State
+   and Colorado. Scores, scoring plays and stat lines come from the ESPN game summaries (box score and
+   scoring-play feeds); narrative details and quotes come from the AP game stories attached to them. Ranks
+   are the Nov 24 CFP ranking. Indiana's Charlie Becker season total (1,246) = AP's 1,117 through Week 12 + 129. */
+var RECAPS_INTRO='Seven full cards for rivalry week: Indiana&rsquo;s win over Purdue that sent it to the Big Ten title game, the two Pool Matchups (Texas at Texas A&amp;M, Michigan at Ohio State), Auburn&rsquo;s Iron Bowl upset of Alabama, and Iowa State, Penn State and Colorado. Everything else is a compact line on the Drafters tab.';
 var RECAPS=[
- {team:'Texas',tracked:true,a:'Texas',b:'LSU',sa:'22',sb:'21',
-  meta:'Week 11 | Tiger Stadium, Baton Rouge | Sat Nov 14 | 6:30pm CT, ABC (Pool Matchup)',
-  summary:['NotGamblingNCAA&rsquo;s No. 6 Texas beat plevas82&rsquo;s No. 21 LSU 22-21 in the Pool Matchup on Arch Manning&rsquo;s 4-yard touchdown pass to Raleek Brown with 3 seconds left. Manning, who grew up in New Orleans, joined his grandfather Archie (1968) and uncle Eli (2001) with a comeback win at Tiger Stadium (AP). The loss all but ends LSU&rsquo;s CFP hopes (AP).','Manning&rsquo;s 1-yard run put Texas up 7-0, and Sam Leavitt answered with touchdown passes of 10 and 9 yards to Jackson Harris. Gianni Spetic&rsquo;s 42-yard field goal made it 14-10, and LSU&rsquo;s Scott Starzyk missed from 38 at the end of the half (AP). Dilin Jones&rsquo; weaving 44-yard run made it 21-10 with 5:52 left in the third quarter.','Spetic kicked field goals of 41 and 50 yards to make it 21-16. Texas got the ball at its own 42 with 2:19 left; Manning converted three third downs, one with a pass and two with runs (AP), then found Brown along the left sideline. The two-point try failed. Manning was 19-of-35 for 174 yards with 3 interceptions, and Texas S Jelani McDonald intercepted Leavitt three times. LSU outgained Texas 366-273. Lane Kiffin: &ldquo;It doesn&rsquo;t matter we were 7 seconds from winning.&rdquo; Texas is 8-2, 5-2 in the SEC, and hosts Arkansas; LSU is 6-4, 3-4, and plays at Tennessee in a Pool Matchup.'],
-  stats:[['Total yards','273','366'],['Pass yards','174','244'],['Rush yards','99','122'],['First downs','20','19'],['3rd down','7-17','7-14'],['Penalties','5-50','11-93'],['Turnovers','3','3']],
-  perfA:[['Arch Manning','QB','19/35, 174 yds, 1 TD, 3 INT + 12 car, 35 yds, 1 TD'],['Ryan Wingo','WR','6 rec, 68 yds'],['Raleek Brown','RB','15 car, 35 yds + 4 rec, 8 yds, 1 TD (the winner)'],['Jelani McDonald','DB','11 tackles, 3 INT'],['Rasheem Biles','LB','11 tackles, 1 sack'],['Gianni Spetic','K','3 of 3 FG (42, 41, 50)']],
-  perfB:[['Sam Leavitt','QB','27/37, 244 yds, 2 TD, 3 INT'],['Dilin Jones','RB','19 car, 125 yds, 1 TD (44)'],['Jackson Harris','WR','8 rec, 64 yds, 2 TD'],['Eugene Wilson III','WR','7 rec, 96 yds'],['Ty Benefield','DB','8 tackles, 1 sack, 2 INT'],['Davhon Keys','LB','10 tackles']],
-  star:['Arch Manning','Texas QB','Shook off three interceptions to drive Texas 58 yards in the final 2:19 and throw the winning touchdown with 3 seconds left.']},
- {team:'Indiana',tracked:true,a:'USC',b:'Indiana',sa:'13',sb:'27',
-  meta:'Week 11 | Memorial Stadium, Bloomington | Sat Nov 14 | 2:30pm CT, CBS (Pool Matchup)',
-  summary:['Cignatty&rsquo;s No. 9 Indiana beat Push the Button&rsquo;s No. 18 USC 27-13 in the Pool Matchup, its first win over a Top 25 opponent this season (AP). Grant Wilson made his first start and was 17-of-27 for 305 yards, 2 TD and 1 INT. Josh Hoover appeared healthy and available, but Curt Cignetti stuck with Wilson and did not say whether he stays the starter (AP).','Wilson&rsquo;s 47-yard pass to Shazz Preston on Indiana&rsquo;s third play set up his 13-yard touchdown to Brock Schott. Caden Chittenden&rsquo;s 29-yard field goal and Nico Radicic&rsquo;s 21-yarder, set up by a Jayden Maiava interception, made it 10-3. After a Wilson interception, Maiava hit Kayden Dixon-Wyatt for 51 yards and then Zacharyus Williams for a 7-yard touchdown that tied it 10-10 at halftime.','The teams traded field goals in the third quarter. Khobie Martin scored from the 1 with 2:39 left in the third, a play after replay took away a 38-yard touchdown run, and Charlie Becker&rsquo;s 42-yard catch made it 27-13 with 3:30 left. USC scored one touchdown in five red-zone trips and missed two field goals; Maiava threw for 311 yards but was intercepted three times, once inside the Indiana 5 (AP). Trent Mosley caught 9 passes for 130 yards. Lincoln Riley is 1-8 on the road against ranked teams (AP). Indiana is 9-1, 6-1 in the Big Ten, and plays at Washington; USC is 7-3, 4-3, and hosts Maryland.'],
-  stats:[['Total yards','409','451'],['Pass yards','311','305'],['Rush yards','98','146'],['First downs','21','18'],['3rd down','2-11','7-13'],['Penalties','8-87','8-60'],['Turnovers','3','1']],
-  perfA:[['Jayden Maiava','QB','26/42, 311 yds, 1 TD, 3 INT'],['Trent Mosley','WR','9 rec, 130 yds'],['Kayden Dixon-Wyatt','WR','1 rec, 51 yds'],['Waymond Jordan','RB','13 car, 51 yds'],['Deven Bryant','DEF','6 tackles, 1 INT'],['Caden Chittenden','K','2 of 3 FG (29, 25)']],
-  perfB:[['Grant Wilson','QB','17/27, 305 yds, 2 TD, 1 INT'],['Khobie Martin','RB','12 car, 82 yds, 1 TD'],['Lee Beebe Jr.','RB','16 car, 71 yds'],['Nick Marsh','WR','4 rec, 80 yds (65)'],['Charlie Becker','WR','3 rec, 75 yds, 1 TD (42)'],['Indiana defense','DEF','3 INT: Jamari Sharpe, Isaiah Jones, Preston Zachman; Jacob Savage 13 tackles']],
-  star:['Grant Wilson','Indiana QB','305 passing yards and two touchdowns in his first start, in Indiana&rsquo;s first win over a ranked team this season.']},
- {team:'Oregon',tracked:true,a:'Michigan',b:'Oregon',sa:'7',sb:'31',
-  meta:'Week 11 | Autzen Stadium, Eugene | Sat Nov 14 | 2:30pm CT, FS1 (Pool Matchup)',
-  summary:['Block&rsquo;s No. 16 Oregon beat Push the Button&rsquo;s Michigan 31-7 in the Pool Matchup, its third straight win. Dylan Raiola was 20-of-28 for 341 yards and 4 TD with no interceptions. Kyle Whittingham played both Tommy Carr and Bryce Underwood at quarterback, and they combined for 71 passing yards (AP).','Raiola hit Jeremiah McClellan for a 60-yard touchdown on the opening drive, then Da&rsquo;Jaun Riggs from 2 yards; he was 8-of-8 for 133 yards in the first quarter (AP). Savion Hiter&rsquo;s 70-yard run cut it to 14-7 early in the second quarter. With 6 seconds left in the half, Raiola scrambled and threw 59 yards to Dakorien Moore for 21-7. Michigan went for it on fourth-and-3 at the Oregon 3, and Andrew Marsh dropped Carr&rsquo;s pass under pressure (AP).','Raiola&rsquo;s 49-yard pass to Dierre Hill Jr. and Gage Hurych&rsquo;s 21-yard field goal finished it. Michigan ran for 215 yards but lost two fumbles and went 0-for-3 on fourth down; top receiver JJ Buchanan left in the first half with an apparent shoulder injury (AP). Oregon has beaten Michigan four straight times (AP). Oregon is 7-3, 5-2 in the Big Ten, and plays at Michigan State on Friday; Michigan is 5-5, 2-5, one win from bowl eligibility, and hosts No. 4 UCLA.'],
-  stats:[['Total yards','286','467'],['Pass yards','71','341'],['Rush yards','215','126'],['First downs','13','18'],['3rd down','4-13','6-15'],['4th down','0-3','1-2'],['Turnovers','2','0']],
-  perfA:[['Savion Hiter','RB','13 car, 107 yds, 1 TD (70)'],['Tommy Carr','QB','4/12, 45 yds + 9 car, 43 yds; lost a fumble'],['Bryce Underwood','QB','2/8, 26 yds'],['Bryson Kuzdzal','RB','9 car, 46 yds; lost a fumble'],['Andrew Marsh','WR','4 rec, 46 yds'],['Chris Bracy','DEF','8 tackles, 1 sack']],
-  perfB:[['Dylan Raiola','QB','20/28, 341 yds, 4 TD, 0 INT'],['Jeremiah McClellan','WR','4 rec, 105 yds, 1 TD (60)'],['Dakorien Moore','WR','7 rec, 101 yds, 1 TD (59)'],['Dierre Hill Jr.','RB','21 car, 98 yds + 49-yd TD catch'],['Matayo Uiagalelei','DEF','4 tackles, 2 sacks'],['Dylan Williams','DEF','11 tackles']],
-  star:['Dylan Raiola','Oregon QB','Four touchdown passes and 341 yards on 28 attempts, with no turnovers.']},
- {team:'Tennessee',tracked:true,a:'Tennessee',b:'Texas A&amp;M',sa:'22',sb:'7',
-  meta:'Week 11 | Kyle Field, College Station | Sat Nov 14 | 2:00pm CT, ESPN (Pool Matchup)',
-  summary:['NotGamblingNCAA&rsquo;s No. 8 Tennessee beat Fck Cancer!&rsquo;s Texas A&amp;M 22-7 in the Pool Matchup, its fifth win in six games (AP). Cooper Ranvier kicked a career-high five field goals, and Tennessee held A&amp;M to a season-low 179 yards (AP) while keeping the ball for 42:11.','Ranvier&rsquo;s 23-yard field goal opened the scoring before KJ Edwards ran 25 yards for a touchdown and a 7-3 A&amp;M lead. Ranvier&rsquo;s 30-yarder made it 7-6 at halftime after David Olano missed from 50, and a 32-yarder late in the third quarter put Tennessee ahead 9-7.','A roughing-the-passer penalty on A&amp;M&rsquo;s Marco Jones extended Tennessee&rsquo;s next drive, which ended in Faizon Brandon&rsquo;s 5-yard touchdown pass to DaSaahn Brame for 16-7 (AP). Ranvier added field goals of 44 and 27 yards. A&amp;M turned it over on downs at its own 34, then Marcel Reed (9-of-22, 71 yards) and backup Brady Hart were each intercepted. DeSean Bishop carried 34 times for 97 yards. Tennessee is 8-2, 5-2 in the SEC, and hosts LSU in a Pool Matchup; A&amp;M is 4-6, 1-6, must beat Oklahoma and Texas to be bowl eligible, and plays at Oklahoma in a Pool Matchup.'],
-  stats:[['Total yards','310','179'],['Pass yards','114','93'],['Rush yards','196','86'],['First downs','18','8'],['3rd down','5-17','2-11'],['Time of possession','42:11','17:49'],['Turnovers','0','2']],
-  perfA:[['George MacIntyre','QB','13/17, 109 yds, 0 TD, 0 INT'],['Faizon Brandon','QB','1/1, 5 yds, 1 TD + 6 car, 36 yds'],['DeSean Bishop','RB','34 car, 97 yds'],['Javin Gordon','RB','11 car, 78 yds'],['TJ Metcalf','DB','8 tackles, 1 INT'],['Cooper Ranvier','K','5 of 5 FG (23, 30, 32, 44, 27)']],
-  perfB:[['Marcel Reed','QB','9/22, 71 yds, 0 TD, 1 INT'],['KJ Edwards','RB','7 car, 44 yds, 1 TD (25)'],['Mario Craver','WR','5 rec, 49 yds'],['Dalton Brooks','DEF','11 tackles'],['Tawfiq Byard','DEF','11 tackles']],
-  star:['Cooper Ranvier','Tennessee K','A career-high five field goals on five tries, from 23 to 44 yards.']},
- {team:'Oklahoma',tracked:true,a:'Ole Miss',b:'Oklahoma',sa:'17',sb:'24',
-  meta:'Week 11 | Memorial Stadium, Norman | Sun Nov 15 (moved from Saturday) | 12:00pm CT, SEC Network',
-  summary:['GoBuffs! owns both teams, so this was not a Pool Matchup. Oklahoma beat No. 19 Ole Miss 24-17 a day late: the FAA grounded all flights nationwide on Friday, and Ole Miss did not reach Oklahoma City until Saturday night (AP). It was Oklahoma&rsquo;s first win over Ole Miss in four meetings, and it made Oklahoma bowl eligible (AP).','In rain, wind and cold, Oklahoma held the ball for nearly six minutes on its first drive, and John Mateer finished it with an 8-yard run. Isaiah Sategna III returned a punt 75 yards for a 14-0 lead, his second punt-return touchdown of the season (AP). Joshua Dye&rsquo;s 19-yard run made it 14-7 at halftime, and Jonathan Hatton Jr.&rsquo;s 5-yard run capped a 14-play drive in the third quarter.','Trinidad Chambliss scrambled 32 yards on third-and-15 and hit TE Caleb Odom for a 26-yard touchdown to make it 21-14. Tate Sandell&rsquo;s 41-yard field goal made it 24-14 with 4:52 left; Lucas Carneiro answered from 41 with 42 seconds left, and Ole Miss recovered an onside kick, but Oklahoma knocked down Chambliss&rsquo;s last heave (AP). Oklahoma ran 49 times for 188 yards, and neither team turned it over. Ole Miss has lost two straight for the first time since 2022 (AP). Oklahoma is 6-4, 4-3 in the SEC, and hosts Texas A&amp;M in a Pool Matchup; Ole Miss is 6-4, 4-4, and hosts Wofford.'],
-  stats:[['Total yards','306','299'],['Pass yards','127','111'],['Rush yards','179','188'],['First downs','19','19'],['3rd down','4-12','9-16'],['Time of possession','23:29','36:31'],['Turnovers','0','0']],
-  perfA:[['Trinidad Chambliss','QB','14/27, 127 yds, 1 TD, 0 INT + 11 car, 84 yds'],['Joshua Dye','RB','11 car, 58 yds, 1 TD + 4 rec, 29 yds'],['Caleb Odom','TE','4 rec, 56 yds, 1 TD'],['Tah&rsquo;j Butler','DEF','15 tackles, 1.5 sacks'],['Lucas Carneiro','K','1 of 1 FG (41)']],
-  perfB:[['John Mateer','QB','10/19, 111 yds + 16 car, 70 yds, 1 TD'],['Isaiah Sategna III','WR','75-yd punt-return TD'],['Tory Blaylock','RB','9 car, 48 yds'],['Rocky Beers','TE','4 rec, 39 yds'],['Kip Lewis','LB','14 tackles'],['Tate Sandell','K','1 of 3 FG (41)']],
-  star:['John Mateer','Oklahoma QB','181 yards of offense and a touchdown run in the rain, with no turnovers.']},
- {team:'Colorado',tracked:true,a:'Houston',b:'Colorado',sa:'32',sb:'42',
-  meta:'Week 11 | Folsom Field, Boulder | Fri Nov 13 | 9:15pm CT, ESPN',
-  summary:['GoBuffs!&rsquo; Colorado beat No. 14 Houston 42-32 on Friday night, its first win over an AP top-15 team since No. 3 Oklahoma in 2007, and fans poured onto the field (AP). Colorado ran for 249 yards, the most of the Deion Sanders era, and scored five rushing touchdowns for the first time since 2020 (AP).','Houston led 20-7 on Jonathan Dimas field goals of 27 and 52 yards, Makhi Hughes&rsquo; 8-yard run and Conner Weigman&rsquo;s 4-yard pass to Amare Thomas; Richard Young&rsquo;s 38-yard run was Colorado&rsquo;s only answer. Then Colorado scored 28 straight: DeKalon Taylor&rsquo;s 67-yard run and JaQuail Smith&rsquo;s 32-yarder in the last 1:49 of the half, Isaac Wilson&rsquo;s 53-yard pass to Joseph Williams, and Kaneal Sweetwyne&rsquo;s 14-yard keeper on his first snap after Wilson limped off (AP).','Wilson returned, apparently on a hurt ankle, and was stopped on a fourth-and-3 in Houston territory (AP). Weigman threw touchdown passes to Patrick Overmyer and Trent Walker, but both two-point tries failed, and Young&rsquo;s 2-yard run made it 42-26 with 3:59 left. Randon Fontenette had 13 tackles and a sack that led to a turnover (AP). Sanders: &ldquo;These kids are resilient.&rdquo; Colorado is 4-6, 2-5 in the Big 12, must win out to be bowl eligible, and plays at Cincinnati; Houston is 7-3, 4-3, and plays at West Virginia.'],
-  stats:[['Total yards','477','466'],['Pass yards','272','217'],['Rush yards','205','249'],['First downs','28','20'],['3rd down','9-16','10-14'],['Penalties','6-45','6-61'],['Turnovers','2','1']],
-  perfA:[['Conner Weigman','QB','26/42, 272 yds, 3 TD, 1 INT'],['Patrick Overmyer','WR','9 rec, 116 yds, 1 TD'],['Makhi Hughes','RB','15 car, 106 yds, 1 TD'],['Amare Thomas','WR','6 rec, 66 yds, 1 TD'],['Jonathan Dimas','K','2 of 2 FG (27, 52)']],
-  perfB:[['Isaac Wilson','QB','17/25, 217 yds, 1 TD, 1 INT'],['Richard Young','RB','21 car, 99 yds, 2 TD'],['DeKalon Taylor','RB','1 car, 67 yds, 1 TD'],['JaQuail Smith','RB','6 car, 44 yds, 1 TD'],['Joseph Williams','WR','5 rec, 80 yds, 1 TD (53)'],['Randon Fontenette','DB','13 tackles, 1 sack']],
-  star:['Richard Young','Colorado RB','99 rushing yards and two touchdowns, including the 38-yarder that got Colorado on the board.']},
- {team:'Iowa State',tracked:true,a:'Cincinnati',b:'Iowa State',sa:'13',sb:'41',
-  meta:'Week 11 | Jack Trice Stadium, Ames | Sat Nov 14 | 11:00am CT, TNT',
-  summary:['Iowa State beat Cincinnati 41-13 behind Aiden Flora, who ran 28 times for 216 yards and scored Iowa State&rsquo;s first three touchdowns, all in the first quarter. Iowa State had 551 yards, its fourth 500-yard game, and is 5-1 at home (AP).','Cole Tabb&rsquo;s 66-yard run on Cincinnati&rsquo;s second play set up JC French IV&rsquo;s 4-yard touchdown pass to Lyviel Waters. Flora answered with runs of 11, 77 and 5 yards; the play before the third, he took a direct snap and threw 37 yards to TE Vince Benetti (AP). Jaylen Raynor&rsquo;s 70-yard pass to Cameron Pettaway made it 28-7 early in the second quarter.','Kyle Konrardy kicked field goals of 22 and 24 yards, and Cincinnati scored on a trick play, Malachi Henry&rsquo;s 12-yard pass to French. Arnold Barnes III&rsquo;s 32-yard run closed it. Cincinnati ran for 273 yards but was 2-of-10 on third down and 1-of-5 on fourth (AP). Flora is averaging 206.3 rushing yards over his last three games (AP). Iowa State is 5-5, 3-4 in the Big 12, one win from bowl eligibility, and plays at UCF on Friday.'],
-  stats:[['Total yards','401','551'],['Pass yards','128','266'],['Rush yards','273','285'],['First downs','19','26'],['3rd down','2-10','4-13'],['4th down','1-5','3-3'],['Turnovers','2','1']],
-  perfA:[['Cole Tabb','RB','16 car, 165 yds + 8 rec, 70 yds'],['JC French IV','QB','14/23, 97 yds, 1 TD + 12-yd TD catch'],['Jasper Beeler','DEF','11 tackles, 1 sack']],
-  perfB:[['Aiden Flora','RB','28 car, 216 yds, 3 TD (11, 77, 5) + 1/1 passing, 37 yds'],['Jaylen Raynor','QB','14/23, 229 yds, 1 TD, 1 INT'],['Cameron Pettaway','WR','2 rec, 76 yds, 1 TD (70)'],['Arnold Barnes III','RB','6 car, 55 yds, 1 TD (32)'],['Kyle Konrardy','K','2 of 4 FG (22, 24)'],['Sullivan Schlimgen','DEF','9 tackles']],
-  star:['Aiden Flora','Iowa State RB','216 rushing yards and three touchdowns; 125 of the yards and all three scores came in the first quarter (AP).']},
- {team:'Penn State',tracked:true,a:'Minnesota',b:'Penn State',sa:'14',sb:'42',
-  meta:'Week 11 | Beaver Stadium, University Park | Sat Nov 14 | 6:00pm CT, FS1',
-  summary:['Fck Cancer!&rsquo;s Penn State beat Minnesota 42-14 in mist and flurries for its third straight win and became bowl eligible (AP). Rocco Becht threw 3 TD passes and ran for another, and Penn State led 28-0 at halftime.','Becht&rsquo;s 1-yard run came five plays after Drake Lindsey fumbled a snap at midfield, and Tyrell Chatman blocked Minnesota&rsquo;s first punt to set up Becht&rsquo;s 19-yard pass to Benjamin Brahmer (AP). Carson Hansen&rsquo;s 46-yard run made it 21-0, and a fair-catch interference penalty set up Becht&rsquo;s 1-yard rollout pass to Cam Wallace with 33 seconds left in the half.','Brahmer&rsquo;s second touchdown catch opened the scoring in the third quarter. Minnesota&rsquo;s Javon Tracy caught two touchdown passes, and backup Alex Manske, who had open-heart surgery in March, threw his first career touchdown pass, 22 yards to James Peoples (AP). Hansen ran for 126 yards on 12 carries but left late in the second quarter; Matt Campbell said he was &ldquo;dinged up&rdquo; and should be okay. Penn State is 6-4, 3-4 in the Big Ten, and hosts Rutgers.'],
-  stats:[['Total yards','226','351'],['Pass yards','185','122'],['Rush yards','41','229'],['First downs','14','16'],['3rd down','3-13','5-12'],['Time of possession','27:30','32:30'],['Turnovers','1','0']],
-  perfA:[['Drake Lindsey','QB','16/30, 185 yds, 2 TD, 0 INT; lost a fumble'],['Javon Tracy','WR','6 rec, 51 yds, 2 TD'],['Darius Taylor','RB','13 car, 32 yds + 4 rec, 85 yds'],['Maverick Baranowski','LB','11 tackles, 1 sack']],
-  perfB:[['Rocco Becht','QB','9/15, 84 yds, 3 TD, 0 INT + 1-yd TD run'],['Carson Hansen','RB','12 car, 126 yds, 1 TD (46)'],['Cam Wallace','RB','15 car, 82 yds + 1-yd TD catch'],['Benjamin Brahmer','TE','2 rec, 23 yds, 2 TD'],['Alex Manske','QB','2/2, 38 yds, 1 TD'],['Kooper Ebel','DEF','9 tackles']],
-  star:['Rocco Becht','Penn State QB','Four touchdowns, three passing and one rushing, on 15 attempts.']}
+ {team:'Indiana',tracked:true,a:'Purdue',b:'Indiana',sa:'14',sb:'41',
+  meta:'Week 13 | Memorial Stadium, Bloomington | Sat Nov 28 | 6:00pm CT, FS1',
+  summary:['Cignatty&rsquo;s No. 14 Indiana beat Purdue 41-14 for the Old Oaken Bucket, and about an hour later Washington beat Oregon in double overtime, which sent Indiana to the Big Ten title game against UCLA on Dec. 5 in Indianapolis (AP). Indiana is 10-2, 7-2 in the Big Ten. A win there would give the defending national champions the Big Ten&rsquo;s automatic CFP bid.','Indiana gained 3 yards in the first quarter, its fewest in any game since 2020 (AP). After Purdue missed a 49-yard field goal, Charlie Becker scored on a 22-yard run, and Nico Radicic kicked field goals of 38 and 40 yards for a 13-0 halftime lead. Josh Hoover, in his first start since Oct. 31, hit Becker for a 62-yard touchdown on the fourth play of the third quarter and Nick Marsh for a 5-yarder.','Turbo Richard, back after missing two games, ran 8 yards for a score, and Becker&rsquo;s 32-yard catch made it 41-0. Hoover was 17-of-22 for 284 yards and 3 TD, Becker has 1,246 receiving yards this season, and Preston Zachman intercepted Ryan Browne twice. Purdue&rsquo;s two late touchdowns were its first ever against a Curt Cignetti team, and Purdue DB John Slaughter was ejected in the second quarter (AP).'],
+  stats:[['Total yards','315','418'],['Pass yards','176','284'],['Rush yards','139','134'],['First downs','18','21'],['3rd down','5-15','3-8'],['Time of possession','35:27','24:33'],['Turnovers','2','0']],
+  perfA:[['Ryan Browne','QB','17/24, 116 yds, 0 TD, 2 INT'],['Evans Chuba','QB','5/7, 60 yds, 1 TD + 2-yd TD run'],['Fame Ijeboi','RB','18 car, 99 yds'],['Tra&rsquo;Mar Harris','WR','4 rec, 72 yds, 1 TD'],['Emoni Smith','DEF','6 tackles']],
+  perfB:[['Josh Hoover','QB','17/22, 284 yds, 3 TD, 0 INT'],['Charlie Becker','WR','5 rec, 129 yds, 2 TD (62, 32) + 22-yd TD run'],['Nick Marsh','WR','4 rec, 55 yds, 1 TD'],['Turbo Richard','RB','8 car, 38 yds, 1 TD'],['Preston Zachman','DB','7 tackles, 2 INT'],['Amare Ferrell','DEF','11 tackles, 2 TFL']],
+  star:['Charlie Becker','Indiana WR','Three touchdowns: catches of 62 and 32 yards and a 22-yard run.']},
+ {team:'Texas',tracked:true,a:'Texas',b:'Texas A&amp;M',sa:'16',sb:'6',
+  meta:'Week 13 | Kyle Field, College Station | Fri Nov 27 | 6:30pm CT, ABC (Pool Matchup)',
+  summary:['NotGamblingNCAA&rsquo;s No. 3 Texas beat Fck Cancer!&rsquo;s Texas A&amp;M 16-6 in the Pool Matchup and clinched a spot in the SEC title game against Georgia (AP). It was Texas&rsquo; sixth straight win and its fourth straight over A&amp;M. Texas is 10-2, 7-2 in the SEC; A&amp;M finished 4-8, 1-8, with five straight losses.','Gianni Spetic opened the scoring with a 54-yard field goal after A&amp;M fumbled a punt return, and Arch Manning capped a 12-play, 88-yard drive with a 3-yard touchdown pass to Cam Coleman (AP). David Olano&rsquo;s 52-yarder on the last play of the half made it 10-3. Early in the third quarter, Mario Craver fumbled after a catch and Jelani McDonald recovered; Spetic kicked a 33-yarder, and Olano answered from 35.','With about 11 minutes left, Tawfiq Byard intercepted a tipped Manning pass in the end zone, but A&amp;M failed on fourth down, and Spetic&rsquo;s 42-yarder with 5:19 left made it 16-6. Manning was 18-of-34 for a season-low 143 yards (AP); A&amp;M ran for 33 yards. Texas is the first team since 1936 to win at LSU, Tennessee and Texas A&amp;M in the same season (AP). Mike Elko: &ldquo;You can&rsquo;t score in single digits six times this year. It&rsquo;s unacceptable. It&rsquo;s on me.&rdquo;'],
+  stats:[['Total yards','242','234'],['Pass yards','143','201'],['Rush yards','99','33'],['First downs','18','13'],['3rd down','6-17','5-15'],['Time of possession','31:48','28:12'],['Turnovers','1','2']],
+  perfA:[['Arch Manning','QB','18/34, 143 yds, 1 TD, 1 INT'],['Gianni Spetic','K','3 of 3 FG (54, 33, 42)'],['Michael Terry III','RB','12 car, 50 yds'],['Cam Coleman','WR','4 rec, 37 yds, 1 TD'],['Rasheem Biles','LB','9 tackles'],['Justin Cryer','DEF','7 tackles, 1 sack']],
+  perfB:[['Brady Hart','QB','22/35, 201 yds, 0 TD, 0 INT'],['Aaron Gregory','WR','7 rec, 120 yds'],['Mario Craver','WR','5 rec, 32 yds; lost a fumble'],['Tawfiq Byard','DEF','11 tackles, 1.5 TFL, 1 INT'],['Ray Coney','LB','11 tackles'],['David Olano','K','2 of 2 FG (52, 35)']],
+  star:['Gianni Spetic','Texas K','Three field goals, including a 54-yarder, in a game where Texas scored one touchdown.']},
+ {team:'Michigan',tracked:true,a:'Michigan',b:'Ohio State',sa:'0',sb:'45',
+  meta:'Week 13 | Ohio Stadium, Columbus | Sat Nov 28 | 11:00am CT, Fox (Pool Matchup)',
+  summary:['Fck Cancer!&rsquo;s No. 21 Ohio State beat Push the Button&rsquo;s Michigan 45-0 in the Pool Matchup, its largest winning margin in 122 meetings and its first shutout of Michigan since 1962 (AP). Ohio State is 8-4, 6-3 in the Big Ten; Michigan is 6-6, 3-6. It was Ryan Day&rsquo;s first win over Michigan in three tries at Ohio Stadium (AP).','Bo Jackson ran for touchdowns of 1, 29 and 8 yards and finished with 170 yards on 24 carries. Jeremiah Smith caught touchdown passes of 5, 2 and 30 yards from Luke Fahey; the last, on fourth-and-13 with 1:45 left, was his 20th of the season and broke Desmond Howard&rsquo;s Big Ten record of 19 (AP). A touchdown on the play before had been wiped out by offensive pass interference on Smith.','Michigan had 150 yards and 7 first downs. Its only touchdown, a 70-yard Aisea Moa fumble return, was overturned on replay, and Jacob Baggett missed a 30-yard field goal (AP). Bryce Underwood was 9-of-17 for 86 yards with an interception and was sacked three times (AP). Kyle Whittingham: &ldquo;It was an embarrassment.&rdquo; Both teams learn their bowls on Dec. 6.'],
+  stats:[['Total yards','150','484'],['Pass yards','86','253'],['Rush yards','64','231'],['First downs','7','26'],['3rd down','3-13','7-13'],['Time of possession','24:39','35:21'],['Turnovers','1','0']],
+  perfA:[['Bryce Underwood','QB','9/17, 86 yds, 0 TD, 1 INT'],['Savion Hiter','RB','20 car, 52 yds'],['Andrew Marsh','WR','3 rec, 36 yds'],['Chris Bracy','DEF','11 tackles'],['Trey Pierce','DEF','7 tackles'],['Jacob Baggett','K','0 of 1 FG (missed from 30)']],
+  perfB:[['Jeremiah Smith','WR','8 rec, 90 yds, 3 TD (5, 2, 30)'],['Bo Jackson','RB','24 car, 170 yds, 3 TD + 3 rec, 69 yds'],['Luke Fahey','QB','18/36, 253 yds, 3 TD, 0 INT'],['Nate Roberts','WR','3 rec, 51 yds'],['Riley Pettijohn','LB','8 tackles'],['Jaylen McClain','DB','1 INT']],
+  star:['Jeremiah Smith','Ohio State WR','Three touchdown catches and the Big Ten single-season record, in what is expected to be his last game at Ohio Stadium (AP).']},
+ {team:'Alabama',tracked:true,a:'Auburn',b:'Alabama',sa:'30',sb:'23',
+  meta:'Week 13 | Bryant-Denny Stadium, Tuscaloosa | Sat Nov 28 | 6:30pm CT, ABC (Iron Bowl)',
+  summary:['Auburn beat Block&rsquo;s No. 6 Alabama 30-23 in the Iron Bowl, its first win in Tuscaloosa since 2010, as a 14 1/2-point underdog at kickoff (AP). The loss ended Alabama&rsquo;s 91-game home winning streak against unranked teams, dating to 2007, and probably knocked the Tide out of the CFP (AP). Alabama is 9-3, 6-3 in the SEC; Texas&rsquo; win on Friday had already ended its SEC title-game hopes.','Jeremiah Cobb and Byrum Brown scored on 1-yard runs for a 14-0 Auburn lead. Alabama came back on Conor Talty&rsquo;s 36-yard field goal, Keelon Russell&rsquo;s 1-yard pass to Jay Lindsey and Daniel Hill&rsquo;s 54-yard run, and Talty&rsquo;s 25-yarder on the last play of the half made it 21-20. Talty&rsquo;s third field goal gave Alabama a 23-21 lead in the third quarter.','Then Alabama fumbled twice: Hill lost a direct snap on third-and-1, which set up Alex McPherson&rsquo;s 31-yard field goal, and Cody Sigler sacked Russell and forced a fumble that led to Brown&rsquo;s 4-yard TD pass to Arlis Boardingham with 9:26 left (AP). Brown ran 27 times for 127 yards and 2 TD and converted a third-and-15 to run out the clock. Auburn is the first team since Tennessee in 1969 to beat Georgia and Alabama on the road (AP). Russell: &ldquo;We weren&rsquo;t ready to play.&rdquo;'],
+  stats:[['Total yards','303','400'],['Pass yards','134','216'],['Rush yards','169','184'],['First downs','13','22'],['3rd down','5-11','7-15'],['Time of possession','23:38','36:22'],['Turnovers','2','3']],
+  perfA:[['Byrum Brown','QB','8/11, 134 yds, 1 TD, 1 INT + 27 car, 127 yds, 2 TD'],['Keshaun Singleton','WR','2 rec, 83 yds (68)'],['Jeremiah Cobb','RB','9 car, 31 yds, 1 TD'],['Elijah Melendez','DEF','10 tackles, 3 TFL, 1 INT'],['Shadarius Toodle','DEF','7 tackles, 1 sack'],['Alex McPherson','K','1 of 1 FG (31)']],
+  perfB:[['Daniel Hill','RB','14 car, 141 yds, 1 TD (54); lost a fumble'],['Keelon Russell','QB','19/31, 216 yds, 1 TD, 1 INT; lost a fumble'],['Ryan Coleman-Williams','WR','4 rec, 55 yds'],['Bray Hubbard','DB','8 tackles, 1 sack'],['Zabien Brown','DB','1 INT'],['Conor Talty','K','3 of 3 FG (36, 25, 29)']],
+  star:['Byrum Brown','Auburn QB','261 yards of offense and three touchdowns in Auburn&rsquo;s first win in Tuscaloosa since 2010.']},
+ {team:'Iowa State',tracked:true,a:'Kansas State',b:'Iowa State',sa:'20',sb:'38',
+  meta:'Week 13 | Jack Trice Stadium, Ames | Sat Nov 28 | 1:00pm CT, ESPN+',
+  summary:['Iowa State beat Kansas State 38-20 and is bowl eligible in Jimmy Rogers&rsquo; first season; Paul Rhoads in 2009 is the only other first-year Iowa State coach to do it (AP). Picked to finish last in the Big 12, Iowa State finished 6-6, 4-5 in the conference, and 6-1 at home.','Kansas State led 10-3 on Blake Barnett&rsquo;s 19-yard pass to Jaron Tibbs and Luis Rodriguez&rsquo;s 53-yard field goal. Aiden Flora answered with touchdown runs of 8 and 53 yards in the second quarter, the second followed by Jaylen Raynor&rsquo;s two-point pass to Omari Hayes, for a 17-10 halftime lead. Raynor ran 23 yards for a score in the third quarter and celebrated with a cheerleader&rsquo;s pompoms (AP).','Raynor&rsquo;s 51-yard pass to Cameron Pettaway and Flora&rsquo;s 68-yard run put it away. Flora ran for 208 yards and 3 TD on 21 carries, his fourth 200-yard game this season, with a career-high 297 all-purpose yards; his 1,714 rushing yards lead the nation, and his six TD runs of 60-plus yards are a Big 12 record (AP). Iowa State ran for 323 yards. Rogers on Flora&rsquo;s Heisman case: &ldquo;I don&rsquo;t know what more you can do but lead the country in rushing.&rdquo; Iowa State learns its bowl on Dec. 6.'],
+  stats:[['Total yards','376','552'],['Pass yards','206','229'],['Rush yards','170','323'],['First downs','15','18'],['3rd down','3-12','6-13'],['Time of possession','30:19','29:41'],['Turnovers','2','0']],
+  perfA:[['Blake Barnett','QB','14/18, 198 yds, 1 TD, 0 INT'],['Rodney Fields Jr.','RB','17 car, 140 yds, 1 TD (74)'],['Jaron Tibbs','WR','6 rec, 117 yds, 1 TD'],['Asa Newsom','LB','10 tackles, 1 sack'],['Luis Rodriguez','K','2 of 2 FG (53, 42)']],
+  perfB:[['Aiden Flora','RB','21 car, 208 yds, 3 TD (8, 53, 68) + 2 rec, 72 yds'],['Jaylen Raynor','QB','10/17, 229 yds, 1 TD, 0 INT + 6 car, 36 yds, 1 TD'],['Cameron Pettaway','OFF','3 rec, 81 yds, 1 TD (51) + 2 car, 45 yds'],['Sullivan Schlimgen','DEF','7 tackles'],['Carson Willich','DEF','6 tackles'],['Kyle Konrardy','K','1 of 3 FG (30)']],
+  star:['Aiden Flora','Iowa State RB','208 rushing yards, three touchdowns and 297 all-purpose yards to send Iowa State to a bowl.']},
+ {team:'Penn State',tracked:true,a:'Penn State',b:'Maryland',sa:'27',sb:'26',
+  meta:'Week 13 | SECU Stadium, College Park | Sat Nov 28 | 2:30pm CT, FS1',
+  summary:['Fck Cancer!&rsquo;s Penn State came back from 23-3 down to beat Maryland 27-26 on Ryan Barker&rsquo;s 31-yard field goal with 2 seconds left (AP). It was Penn State&rsquo;s 15th straight win in College Park; Maryland has not beaten Penn State at home since 1961 (AP). Penn State finished 7-5, 4-5 in the Big Ten, a week after losing to Rutgers.','Malik Washington threw TD passes of 6 and 21 yards to Kaleb Webb, and Sean O&rsquo;Haire kicked three field goals for a 23-3 Maryland halftime lead. On fourth down at the Maryland 10 in the third quarter, Rocco Becht found Chase Sowell in the end zone, and Becht&rsquo;s 3-yard run with 9 seconds left in the quarter made it 23-17 (AP).','O&rsquo;Haire&rsquo;s fourth field goal made it 26-17 with 9:28 left after Maryland chose to kick on fourth-and-1 at the Penn State 15. Penn State converted a fourth-and-6 from its own 29, and Becht hit Benjamin Brahmer for a 12-yard touchdown with 4:52 left. Maryland failed on third-and-11, and Barker won it. Becht threw for 239 yards and 2 TD and ran for 83 and a score. Matt Campbell said CB Audavion Collins &ldquo;chose not to play&rdquo; (AP). Penn State awaits a bowl bid.'],
+  stats:[['Total yards','388','379'],['Pass yards','239','265'],['Rush yards','149','114'],['First downs','21','18'],['3rd down','2-11','5-13'],['4th down','4-5','2-2'],['Turnovers','2','1']],
+  perfA:[['Rocco Becht','QB','22/35, 239 yds, 2 TD, 1 INT + 15 car, 83 yds, 1 TD'],['Zay Robinson','WR','5 rec, 98 yds'],['Benjamin Brahmer','TE','5 rec, 50 yds, 1 TD'],['Chase Sowell','WR','4 rec, 41 yds, 1 TD'],['Kooper Ebel','DEF','13 tackles'],['Ryan Barker','K','2 of 2 FG (22, 31 to win)']],
+  perfB:[['Malik Washington','QB','22/30, 265 yds, 2 TD, 0 INT'],['DeJuan Williams','RB','22 car, 108 yds'],['Kaleb Webb','WR','3 rec, 66 yds, 2 TD'],['Lavain Scruggs','DEF','13 tackles'],['Jayden Shipps','DB','1 INT'],['Sean O&rsquo;Haire','K','4 of 4 FG (23, 48, 37, 34)']],
+  star:['Rocco Becht','Penn State QB','322 yards of offense and three touchdowns in a 24-point second-half comeback.']},
+ {team:'Colorado',tracked:true,a:'UCF',b:'Colorado',sa:'28',sb:'47',
+  meta:'Week 13 | Folsom Field, Boulder | Sat Nov 28 | 1:00pm CT, TNT',
+  summary:['GoBuffs!&rsquo; Colorado beat UCF 47-28 in its finale, running for 306 yards and five touchdowns on a windy day in Boulder (AP). Colorado finished 5-7, 3-6 in the Big 12, its third losing season in Deion Sanders&rsquo; four years. Sanders, 21-28 at Colorado and under contract through 2029, said he wants to come back (AP).','JaQuail Smith and Richard Young scored in the first quarter, and Kaneal Sweetwyne ran in a two-point conversion for 15-0; Josh Derry&rsquo;s 65-yard catch got UCF on the board. Damian Henderson II scored from 24 and 5 yards for a 29-7 halftime lead, and Young&rsquo;s 20-yard run and a safety made it 38-7 in the third quarter.','Isaac Wilson&rsquo;s 12-yard pass to Charlie Williams made it 45-7, and Colorado added a second safety on a UCF punt, its first game with two safeties since at least 1946 (AP). Sanders rotated Wilson and Sweetwyne at quarterback. Young (102 yards) and Henderson (101) both cleared 100, RJ Johnson and Randon Fontenette intercepted Alonza Barnett III, and Colorado held the ball for 39:14. Sanders: &ldquo;The message was last call.&rdquo;'],
+  stats:[['Total yards','313','457'],['Pass yards','203','151'],['Rush yards','110','306'],['First downs','10','26'],['3rd down','2-11','10-18'],['Time of possession','20:46','39:14'],['Turnovers','2','0']],
+  perfA:[['Alonza Barnett III','QB','11/18, 114 yds, 1 TD, 2 INT'],['Josh Derry','WR','5 rec, 114 yds, 2 TD (65, 25)'],['Rocco Marriott','QB','69-yd TD run + 6-yd TD pass'],['Caleb Flagg','DEF','10 tackles'],['Cole Kozlowski','DEF','9 tackles']],
+  perfB:[['Richard Young','RB','17 car, 102 yds, 2 TD'],['Damian Henderson II','RB','15 car, 101 yds, 2 TD'],['JaQuail Smith','RB','12 car, 57 yds, 1 TD'],['Isaac Wilson','QB','11/16, 116 yds, 1 TD, 0 INT'],['Toby Anene','DEF','6 tackles, 1 sack, 3 TFL'],['RJ Johnson','DB','1 INT']],
+  star:['Richard Young','Colorado RB','102 yards and two touchdowns, leading a three-back attack that ran for 306 yards.']}
 ];
 var RECAPS_MINI=[];
-/* PREVIEWS: Week 12 (Sat Nov 21, plus Iowa State at UCF on Friday Nov 20). Eight cards: the three Pool Matchups
-   (LSU at Tennessee, Texas A&M at Oklahoma, SMU at Notre Dame) and the always-covered five (Iowa State at UCF,
-   Indiana at Washington, UCLA at Michigan, Colorado at Cincinnati, Rutgers at Penn State). Lines and kickoffs
-   are DraftKings via ESPN's scoreboard feed, pulled Monday morning Nov 16; kickoffs are Central. Injury lines
-   come from the Week 11 AP game stories; the Week 12 availability reports come out Wednesday and Thursday.
-   Ranks in the storylines are the Nov 17 CFP ranking. */
-var PREVIEWS_INTRO='Eight full cards: the three Week 12 Pool Matchups &mdash; LSU at Tennessee, Texas A&amp;M at Oklahoma and SMU at Notre Dame &mdash; plus the always-covered five: Iowa State at UCF on Friday night, Indiana at Washington, UCLA at Michigan, Colorado at Cincinnati and Rutgers at Penn State. Lines are DraftKings numbers as of Monday morning Nov 16. Injury notes come from Sunday&rsquo;s game stories; the conference availability reports come out Wednesday and Thursday.';
+/* PREVIEWS: championship week (Fri Dec 4 and Sat Dec 5). Four cards, one per title game with a drafted team:
+   SEC (Georgia vs Texas, a Pool Matchup), Big 12 (Texas Tech vs Utah), ACC (Miami vs Wake Forest) and Big Ten
+   (Indiana vs UCLA). Iowa State, Penn State, Michigan and Colorado have no game until bowls; their Week 13 recap
+   cards cover them. Lines, kickoffs and venues are DraftKings/ESPN via ESPN's scoreboard feed, pulled Monday
+   Nov 30; kickoffs are Central. Ranks are the Nov 24 CFP ranking. Season notes for Utah, Wake Forest and Miami
+   (win streaks, 40 total TD, Lopez's one INT, Miami's 33-20 September win) are from SI's Nov 29 Heisman story. */
+var PREVIEWS_INTRO='Four full cards for championship week, each with a drafted team: the SEC title game is a Pool Matchup (plevas82&rsquo;s Georgia vs NotGamblingNCAA&rsquo;s Texas), plus Texas Tech vs Utah (Big 12, Friday), Miami vs Wake Forest (ACC) and Indiana vs UCLA (Big Ten). Iowa State, Penn State, Michigan and Colorado have finished their regular seasons and learn their bowls on Dec. 6; their Week 13 recaps stay on the Drafters tab. Lines are DraftKings numbers as of Monday Nov 30. Ranks are the Nov 24 CFP ranking; the next one comes out Tuesday Dec 1.';
 var PREVIEWS=[
- {team:'Tennessee',tracked:true,a:'LSU',b:'Tennessee',tag:'Pool Matchup &middot; Knoxville',
-  meta:'Week 12 | Neyland Stadium | Sat Nov 21 | 2:30pm CT, ABC',
-  spread:['LSU -1.5 (DraftKings)','O/U 45.5','Monday Nov 16 line; LSU opened as the favorite'],
-  storyline:'plevas82&rsquo;s LSU (6-4, 3-4 SEC), which dropped out of the CFP ranking, visits NotGamblingNCAA&rsquo;s No. 9 Tennessee (8-2, 5-2). LSU lost 22-21 to Texas on a touchdown with 3 seconds left, its second straight loss despite outgaining its opponent (AP). Tennessee won 22-7 at Texas A&amp;M on five Cooper Ranvier field goals, its fifth win in six games.',
-  injuries:[['LSU &mdash; S Dashawn Spears is out for the season; LB Whit Weeks was questionable for Texas and is not in the box score. The SEC&rsquo;s first report comes Wednesday','doubt'],['Tennessee &mdash; no new injuries reported from the Texas A&amp;M game','ok']],
-  keys:['Sam Leavitt&rsquo;s turnovers: 12 interceptions in 10 games (AP)','Tennessee&rsquo;s finishing: one touchdown and five field goals at Texas A&amp;M','LSU&rsquo;s run game: Dilin Jones ran for 125 yards against Texas'],
-  pred:['Tennessee by 3','Tennessee is at home and its defense is playing well; the line makes it a coin flip.']},
- {team:'Oklahoma',tracked:true,a:'Texas A&amp;M',b:'Oklahoma',tag:'Pool Matchup &middot; Norman',
-  meta:'Week 12 | Memorial Stadium | Sat Nov 21 | 2:45pm CT, ESPN2',
-  spread:['Oklahoma -7.5 (DraftKings)','O/U 39.5','Monday Nov 16 line'],
-  storyline:'Fck Cancer!&rsquo;s Texas A&amp;M (4-6, 1-6 SEC) visits GoBuffs!&rsquo; No. 22 Oklahoma (6-4, 4-3), which has a short week after beating Ole Miss 24-17 on Sunday; the FAA ground stop pushed that game back a day. A&amp;M was held to a season-low 179 yards in a 22-7 loss to Tennessee and must beat Oklahoma and Texas to be bowl eligible.',
-  injuries:[['Texas A&amp;M &mdash; WR Terry Bussey is out for the season; the SEC&rsquo;s first report comes Wednesday','out'],['Oklahoma &mdash; no new injuries reported from the Ole Miss game','ok']],
-  keys:['Oklahoma&rsquo;s ball control: 36:31 time of possession and four drives of 12 plays or more against Ole Miss (AP)','Marcel Reed: 9-of-22 for 71 yards against Tennessee','Turnovers: Oklahoma has gone three straight games without one (AP)'],
-  pred:['Oklahoma by 10','Oklahoma&rsquo;s defense and running game suit a low total, and A&amp;M has not found an offense.']},
- {team:'Notre Dame',tracked:true,a:'SMU',b:'Notre Dame',tag:'Pool Matchup &middot; South Bend',
-  meta:'Week 12 | Notre Dame Stadium | Sat Nov 21 | 6:30pm CT, NBC',
-  spread:['Notre Dame -21 (DraftKings)','O/U 56.5','Monday Nov 16 line'],
-  storyline:'plevas82&rsquo;s SMU (7-3, 5-3 ACC) visits Cignatty&rsquo;s No. 6 Notre Dame (9-1). SMU lost 49-7 at home to No. 13 Wake Forest after trailing 42-0 at halftime, its first ACC home loss (AP), which all but ends its CFP hopes. Notre Dame beat Boston College 41-7 a week after beating Miami; freshman Jonaz Walton ran for 141 yards (AP).',
-  injuries:[['SMU &mdash; no injuries found in this week&rsquo;s coverage','ok'],['Notre Dame &mdash; LB Drayk Bowen, CB DJ McKinney and S Brauntae Johnson were listed out for Boston College (On3, Nov 9); no update yet','out']],
-  keys:['Kevin Jennings: 209 yards against Wake Forest, a week after 350 yards and 4 TD against Virginia Tech','CJ Carr: 20-of-28 for 217 yards and 2 TD against Boston College','Jonaz Walton: 141 yards on 15 carries against Boston College'],
-  pred:['Notre Dame by 20','Notre Dame has rolled at home, and SMU is coming off a 42-point loss.']},
- {team:'Indiana',tracked:true,a:'Indiana',b:'Washington',tag:'Big Ten &middot; Seattle',
-  meta:'Week 12 | Husky Stadium | Sat Nov 21 | 2:30pm CT, Peacock',
-  spread:['Indiana -7.5 (DraftKings)','O/U 43.5','Monday Nov 16 line'],
-  storyline:'Cignatty&rsquo;s No. 8 Indiana (9-1, 6-1 Big Ten) visits Washington (6-4, 3-4). Indiana beat No. 18 USC 27-13 with Grant Wilson at quarterback; Josh Hoover appeared healthy, and Curt Cignetti has not said who starts in Seattle (AP). Washington won 21-14 at Michigan State after losing 28-25 to Penn State on Nov 7.',
-  injuries:[['Indiana &mdash; RB Turbo Richard, DE Kellan Wyatt and RG Joe Brunner were out for USC, and LB Rolijah Hardy was questionable. The Big Ten&rsquo;s first report comes Wednesday','out'],['Washington &mdash; no injuries found yet','ok']],
-  keys:['The quarterback call: Wilson (305 yards, 2 TD against USC) or Hoover','Indiana&rsquo;s takeaways: 3 interceptions against USC','Red-zone defense: USC scored one touchdown in five trips (AP)'],
-  pred:['Indiana by 7','Indiana keeps finding ways to win, though its offense has struggled for five straight games (AP).']},
- {team:'Michigan',tracked:true,a:'UCLA',b:'Michigan',tag:'Big Ten &middot; Ann Arbor',
-  meta:'Week 12 | Michigan Stadium | Sat Nov 21 | 2:30pm CT, CBS',
-  spread:['UCLA -3.5 (DraftKings)','O/U 38.5','Monday Nov 16 line'],
-  storyline:'Push the Button&rsquo;s Michigan (5-5, 2-5 Big Ten) hosts unbeaten No. 4 UCLA (10-0, 7-0) needing one more win to be bowl eligible. Michigan lost 31-7 at Oregon with 71 passing yards between Tommy Carr and Bryce Underwood, a week after a 15-6 home loss to Michigan State. UCLA beat Illinois 22-14 in the rain on Friday night; QB Ty Dieffenbach hurt his left elbow late in the first half and returned in the third quarter (AP).',
-  injuries:[['Michigan &mdash; WR JJ Buchanan left the Oregon game with an apparent shoulder injury (AP); RT Blake Frazier was doubtful and OL Andrew Sprague out last week','doubt'],['UCLA &mdash; QB Ty Dieffenbach (left elbow) returned against Illinois; no update yet','watch']],
-  keys:['Michigan&rsquo;s quarterback plan: Carr was 4-of-12 and Underwood 2-of-8 at Oregon','Savion Hiter: 107 rushing yards, including a 70-yard TD, at Oregon','UCLA&rsquo;s defense: Scooter Jackson had 2 interceptions against Illinois (AP)'],
-  pred:['UCLA by 6','Michigan&rsquo;s run game gives it a chance in a low-scoring game, but its passing game has not shown up.']},
- {team:'Iowa State',tracked:true,a:'Iowa State',b:'UCF',tag:'Big 12 &middot; Orlando (Friday)',
-  meta:'Week 12 | Acrisure Bounce House | Fri Nov 20 | 5:00pm CT, FS1',
-  spread:['UCF -2.5 (DraftKings)','O/U 53.5','Monday Nov 16 line'],
-  storyline:'Iowa State (5-5, 3-4 Big 12) plays at UCF (5-5, 3-4) on Friday night, one win from bowl eligibility in Jimmy Rogers&rsquo; first season. Iowa State beat Cincinnati 41-13 behind Aiden Flora&rsquo;s 216 rushing yards. UCF lost 26-13 at home to Arizona State.',
-  injuries:[['Iowa State &mdash; DE Caden Crawford, DT Ka&rsquo;Mori Moore and CB Beni Ngoyi were out on Oct 31; no newer Big 12 report was found. The Week 12 report comes Wednesday','doubt'],['UCF &mdash; no injuries found yet','ok']],
-  keys:['Aiden Flora: 206.3 rushing yards a game over his last three (AP)','Run defense: Cincinnati&rsquo;s Cole Tabb ran for 165 yards','Kyle Konrardy: 2-of-4 on field goals against Cincinnati'],
-  pred:['Iowa State by 3','Flora is running as well as anyone in the Big 12, and UCF managed 13 points against Arizona State.']},
- {team:'Colorado',tracked:true,a:'Colorado',b:'Cincinnati',tag:'Big 12 &middot; Cincinnati',
-  meta:'Week 12 | Nippert Stadium | Sat Nov 21 | 11:00am CT, ESPN+',
-  spread:['Cincinnati -3.5 (DraftKings)','O/U 60.5','Monday Nov 16 line'],
-  storyline:'GoBuffs!&rsquo; Colorado (4-6, 2-5 Big 12) plays at Cincinnati (5-5, 2-5) and must win out to be bowl eligible. Colorado beat No. 14 Houston 42-32 with 249 rushing yards. Cincinnati lost 41-13 at Iowa State; it has lost three straight and six straight road games (AP).',
-  injuries:[['Colorado &mdash; QB Isaac Wilson limped off with an apparent ankle injury against Houston and returned (AP); S Naeten Mitchell was out','watch'],['Cincinnati &mdash; no injuries found yet','ok']],
-  keys:['Colorado&rsquo;s big plays: four touchdowns of 32 yards or more against Houston (AP)','Run defense: Cole Tabb ran for 165 yards at Iowa State','Cincinnati on third down: 2-of-10 at Iowa State'],
-  pred:['Colorado by 1','Colorado finally found its offense against Houston, and Cincinnati has lost three straight.']},
- {team:'Penn State',tracked:true,a:'Rutgers',b:'Penn State',tag:'Big Ten &middot; University Park',
-  meta:'Week 12 | Beaver Stadium | Sat Nov 21 | 2:30pm CT, FS1',
-  spread:['Penn State -24.5 (DraftKings)','O/U 50.5','Monday Nov 16 line'],
-  storyline:'Fck Cancer!&rsquo;s Penn State (6-4, 3-4 Big Ten) hosts Rutgers (2-8, 1-6) after clinching bowl eligibility with a 42-14 win over Minnesota, its third straight. Penn State is averaging 224 rushing yards since its last loss (AP). Rutgers lost 31-0 at home to Nebraska.',
-  injuries:[['Penn State &mdash; RB Carson Hansen was &ldquo;dinged up&rdquo; against Minnesota, but Matt Campbell expects him to be okay; WR Koby Howard and EDGE Max Granville are out','watch'],['Rutgers &mdash; no injuries found yet','ok']],
-  keys:['The run game: 229 rushing yards against Minnesota','Starting fast: 28-0 at halftime against Minnesota','Rocco Becht: 3 TD passes on 15 attempts'],
-  pred:['Penn State by 24','Penn State is rolling, and Rutgers was shut out at home.']}
+ {team:'Georgia',tracked:true,a:'Texas',b:'Georgia',tag:'Pool Matchup &middot; SEC Championship, Atlanta',
+  meta:'SEC Championship | Mercedes-Benz Stadium, Atlanta | Sat Dec 5 | 3:00pm CT, ABC',
+  spread:['Georgia -9.5 (DraftKings)','O/U 44.5','Monday Nov 30 line'],
+  storyline:'plevas82&rsquo;s No. 1 Georgia (11-1, 8-1 SEC) and NotGamblingNCAA&rsquo;s No. 3 Texas (10-2, 7-2) meet for the SEC title and its automatic CFP bid. Georgia, in its sixth straight SEC title game, beat Georgia Tech 63-0 as Gunner Stockton threw 4 TD passes and ran for another; it has won the last two SEC title games and four of the last five (AP). Texas has won six straight, the last a 16-6 grind at Texas A&amp;M in which Arch Manning threw for a season-low 143 yards. Georgia beat Texas 22-19 in overtime in the 2024 SEC title game (AP). Both were in the field in the Nov 24 ranking, and the AP expects Texas to reach the CFP even with a loss.',
+  injuries:[['Georgia &mdash; RB Nate Frazier (ankle) limped off in the first quarter against Georgia Tech; Kirby Smart said X-rays &ldquo;didn&rsquo;t show much&rdquo; (AP)','watch'],['Texas &mdash; no new injuries reported from the A&amp;M game; the SEC availability report comes later this week','ok']],
+  keys:['Texas&rsquo; offense: one touchdown and 242 yards at A&amp;M','Georgia&rsquo;s run game if Frazier sits: Dwight Phillips Jr. and Bo Walker led a 273-yard day against Georgia Tech (AP)','Gianni Spetic: 3 of 3 at A&amp;M, including a 54-yarder'],
+  pred:['Georgia by 7','Georgia beat four straight ranked teams by a combined 151-42 before the Georgia Tech rout (AP), and Texas has not scored much lately.']},
+ {team:'Texas Tech',tracked:true,a:'Texas Tech',b:'Utah',tag:'Big 12 Championship &middot; Arlington (Friday)',
+  meta:'Big 12 Championship | AT&amp;T Stadium, Arlington | Fri Dec 4 | 7:00pm CT, ABC',
+  spread:['Utah -2.5 (DraftKings)','O/U 61.5','Monday Nov 30 line'],
+  storyline:'NotGamblingNCAA&rsquo;s No. 11 Texas Tech (11-1, 8-1 Big 12), the defending Big 12 champion, plays No. 2 Utah (12-0, 9-0), the last unbeaten FBS team, for the title. Texas Tech beat TCU 48-27 on Thanksgiving, scoring 41 straight points after falling behind 10-0, as Thomas Castellanos threw for a career-high 374 yards and 3 TD (AP); it has won five straight since losing at Cincinnati on Oct. 24. Utah beat West Virginia 52-28 behind Devon Dampier&rsquo;s 393 yards and 5 TD passes and has won 18 straight (SI). Texas Tech was in the field at No. 11 in the Nov 24 ranking; the winner gets the Big 12&rsquo;s automatic bid.',
+  injuries:[['Texas Tech &mdash; no injuries reported from the TCU game','ok'],['Utah &mdash; no injuries reported from the West Virginia game','ok']],
+  keys:['Thomas Castellanos: 20-of-25 for 374 yards and 3 TD against TCU','Devon Dampier: his 40 total touchdowns lead the nation (SI)','Malcolm Simmons: a 79-yard punt-return TD and 110 receiving yards against TCU'],
+  pred:['Utah by 3','A near coin flip, as the line says; Dampier is playing the best football of anyone on the field.']},
+ {team:'Miami',tracked:true,a:'Wake Forest',b:'Miami',tag:'ACC Championship &middot; Charlotte',
+  meta:'ACC Championship | Bank of America Stadium, Charlotte | Sat Dec 5 | 11:00am CT, ABC',
+  spread:['Miami -3.5 (DraftKings)','O/U 58.5','Monday Nov 30 line'],
+  storyline:'Push the Button&rsquo;s No. 7 Miami (11-1, 9-0 ACC) plays No. 8 Wake Forest (11-1, 8-1) for the ACC title. Miami beat Boston College 45-11 as Darian Mensah threw for a career-high 431 yards and 5 TD, and Daylyn Upshaw, Cooper Barkate and Vandrevius Jacobs each topped 100 receiving yards (AP). Miami handed Wake Forest its only loss, 33-20 in September (SI). Wake Forest beat Duke 31-7 for its ninth straight win, the longest streak in school history (SI). Both were in the field in the Nov 24 ranking.',
+  injuries:[['Miami &mdash; WR Malachi Toney (high-ankle surgery) warmed up in uniform against Boston College, and Miami expects him back for this game (AP); RB Charmar Brown and WR Josh Moore are out for the season','watch'],['Wake Forest &mdash; no injuries found yet','ok']],
+  keys:['Malachi Toney&rsquo;s return','Gio Lopez&rsquo;s ball security: one interception all season (SI)','Darian Mensah: 3,748 passing yards, 34 TD and 4 INT (SI)'],
+  pred:['Miami by 4','Miami won the first meeting by 13 and has more ways to score, especially with Toney back.']},
+ {team:'Indiana',tracked:true,a:'Indiana',b:'UCLA',tag:'Big Ten Championship &middot; Indianapolis',
+  meta:'Big Ten Championship | Lucas Oil Stadium, Indianapolis | Sat Dec 5 | 7:00pm CT, Fox',
+  spread:['Indiana -14 (DraftKings)','O/U 38.5','Monday Nov 30 line'],
+  storyline:'Cignatty&rsquo;s No. 14 Indiana (10-2, 7-2 Big Ten) plays No. 9 UCLA (10-2, 7-2) for the Big Ten title, its second straight trip to Indianapolis. Indiana beat Purdue 41-14 and got in when Washington beat Oregon in double overtime (AP). UCLA lost 45-10 at home to USC with five turnovers but reached the title game anyway (AP). Indiana was outside the field in the Nov 24 ranking, and a win gives it the Big Ten&rsquo;s automatic bid; UCLA was the projected Big Ten champion.',
+  injuries:[['Indiana &mdash; QB Josh Hoover (right shoulder, hurt Oct. 17) made his first start since Oct. 31 and threw for 284 yards; RB Turbo Richard returned and scored (AP)','ok'],['UCLA &mdash; QB Ty Dieffenbach played all of the USC game with a lower-body injury after being questionable all week (AP)','watch']],
+  keys:['Ball security: UCLA turned it over five times against USC; Indiana had no turnovers against Purdue','Charlie Becker: 1,246 receiving yards this season','Indiana&rsquo;s slow starts: 3 yards in the first quarter against Purdue (AP)'],
+  pred:['Indiana by 13','UCLA came apart against USC, and Indiana has Hoover back at quarterback.']}
 ];
-/* TEAM LINES: compact one-line entries for every drafted team not already covered by a full Recaps or
-   Previews card above. Seven this week: Georgia, Alabama, Miami, Ohio State, Florida, Texas Tech and NC State
-   (Week 11 results plus the Week 12 look-ahead). SMU and Notre Dame have Week 12 preview cards whose storylines
-   carry their Week 11 results; USC, Oregon, Texas and Ole Miss have Week 11 recap cards that name their next game.
-   Scores from ESPN's scoreboard; details from the AP stories attached to ESPN's game summaries. */
+/* TEAM LINES: compact one-line entries for every drafted team not covered by a full Recaps or Previews card.
+   Ten this week: Ole Miss, Oklahoma, Tennessee, USC, LSU, SMU, Notre Dame, Florida, Oregon and NC State.
+   Georgia, Texas Tech and Miami have title-game preview cards whose storylines carry their Week 13 results;
+   Ohio State and Texas A&M appear in the Pool Matchup recaps. Scores and stat lines from ESPN's box scores;
+   details from the AP stories attached to them. */
 var OTHER=[
- ['Missouri','Georgia','FINAL (Nov 14, Week 11)','Georgia 48, Missouri 21','Georgia (plevas82, CFP No. 1) scored on its first five possessions; Nate Frazier ran for 3 TD and Gunner Stockton was 18-of-24 for 252 yards and a TD, with a rushing score (AP). Georgia is 9-1, 7-1 in the SEC. Next: at No. 21 South Carolina, Sat Nov 21, 6:30pm CT, ABC (Georgia -16.5, O/U 51.5).','Georgia'],
- ['Alabama','Vanderbilt','FINAL (Nov 14, Week 11)','Alabama 21, Vanderbilt 6','Alabama (Block, CFP No. 3) led only 7-3 at halftime. Keelon Russell, limited all week by his ankle, threw for 217 yards and 3 TD, and Alabama had five sacks and stopped Vanderbilt on downs three times (AP). Alabama is 8-2, 6-2 in the SEC. Next: hosts Chattanooga (FCS), Sat Nov 21, 1:00pm CT, SEC Network+ (no line posted).','Alabama'],
- ['Duke','Miami','FINAL (Nov 14, Week 11)','Miami 36, Duke 25','Miami (Push the Button, CFP No. 7) won its 11th straight ACC game, tying a school record. Darian Mensah threw for 382 yards against his former school, and Javian Mallory scored three times, including the 39-yard run that sealed it (AP). Miami is 9-1, 7-0 in the ACC, and one win from the ACC title game. Next: hosts Virginia Tech, Sat Nov 21, 6:00pm CT, ESPN (Miami -20.5, O/U 61.5).','Miami'],
- ['Northwestern','Ohio State','FINAL (Nov 14, Week 11)','Ohio State 28, Northwestern 19','Ohio State (Fck Cancer!, CFP No. 20) snapped a two-game losing streak. Jeremiah Smith caught 11 passes for 117 yards and a TD and became the Big Ten&rsquo;s career receiving-yards leader; Luke Fahey threw 3 TD passes (AP). Ohio State is 7-3, 5-2 in the Big Ten. Next: at Nebraska, Sat Nov 21, 11:00am CT, Fox (Ohio State -3, O/U 42.5).','Ohio State'],
- ['Florida','Kentucky','FINAL (Nov 14, Week 11)','Florida 21, Kentucky 14','Florida (Cignatty) won at CFP No. 11 Kentucky. Aaron Philo, back as the starter, threw for 119 yards and ran for 102, including the go-ahead 2-yard TD with 9:08 left (AP). Florida is 6-4, 4-4 in the SEC, and bowl eligible. Next: hosts Vanderbilt, Sat Nov 21, 11:00am CT, SEC Network (Florida -13.5, O/U 47.5).','Florida'],
- ['Texas Tech','Oklahoma State','FINAL (Nov 14, Week 11)','Texas Tech 52, Oklahoma State 27','Texas Tech (NotGamblingNCAA, CFP No. 12 and the first team out) got a 97-yard return of the opening kickoff from Malcolm Simmons and led 21-0 (AP). Thomas Castellanos threw for 263 yards and 4 TD, and the defense sacked Drew Mestemaker three times (AP). Texas Tech is 9-1, 6-1 in the Big 12. Next: at Baylor, Sat Nov 21, 2:30pm CT, Fox (Texas Tech -3.5, O/U 57.5).','Texas Tech'],
- ['Syracuse','NC State','FINAL (Nov 14, Week 11)','Syracuse 34, NC State 31','NC State (Block) led 28-13 going into the fourth quarter and lost on Steve Angeli&rsquo;s 11-yard TD pass with 48 seconds left, a day after the school named Philip Rivers its next coach (AP). NC State is 4-6, 2-5 in the ACC, and 1-2 under interim coach Todd Goebbel. Next: at Florida State, Sat Nov 21, 2:30pm CT, ACC Network (Florida State -9.5, O/U 54.5).','NC State']
+ ['Mississippi State','Ole Miss','FINAL (Fri Nov 27, Week 13)','Ole Miss 41, Mississippi State 17','Ole Miss (GoBuffs!, CFP No. 22) trailed 10-6 at halftime and outscored Mississippi State 35-7 after it (AP). Blake Purchase&rsquo;s interception return to the 1 set up a Trinidad Chambliss TD run for 27-17; Chambliss also threw 2 TD passes, and Joshua Dye ran for 2. Ole Miss finished 8-4, 5-4 in the SEC. Next: bowl selection, Sun Dec 6.','Ole Miss'],
+ ['Oklahoma','Missouri','FINAL (Nov 28, Week 13)','Oklahoma 34, Missouri 31','Oklahoma (GoBuffs!, CFP No. 17) came back from 20-0 down at No. 23 Missouri for its fourth straight win (AP). John Mateer threw for 258 yards and a TD and ran for 2 more; Tate Sandell&rsquo;s 30-yard field goal put Oklahoma ahead with 1:49 left, and Omarion Robertson forced a fumble at the Missouri 27 (AP). Oklahoma finished 8-4, 6-3 in the SEC. Next: bowl selection, Sun Dec 6.','Oklahoma'],
+ ['Tennessee','Vanderbilt','FINAL (Nov 28, Week 13)','Tennessee 26, Vanderbilt 12','Tennessee (NotGamblingNCAA, CFP No. 5) scored 20 straight points in the second quarter, held Vanderbilt to 201 yards and set a school record with 51 sacks this season (AP). Javin Gordon ran for a career-high 129 yards, George MacIntyre threw for 165 yards and 2 TD, and Cooper Ranvier kicked four field goals. QB Faizon Brandon was helped off with an apparent knee injury, and RB DeSean Bishop sat out (AP). Tennessee finished 10-2, 7-2 in the SEC, and was the 5 seed, hosting a first-round game, in the Nov 24 projection. Next: CFP selection, Sun Dec 6.','Tennessee'],
+ ['USC','UCLA','FINAL (Nov 28, Week 13)','USC 45, UCLA 10','USC (Push the Button, CFP No. 15) scored on its first four possessions at No. 9 UCLA and went 7-for-7 in the red zone (AP). Waymond Jordan ran for 124 yards and 3 TD and threw a TD pass; Jayden Maiava threw for 179 yards and 2 TD, and UCLA turned it over five times. USC finished 9-3, 6-3 in the Big Ten, and is on the edge of the CFP race. Next: selection, Sun Dec 6.','USC'],
+ ['LSU','Arkansas','FINAL (Nov 28, Week 13)','LSU 25, Arkansas 10','LSU (plevas82) snapped a three-game losing streak. Dilin Jones ran for a career-high 184 yards and 2 TD, and Sam Leavitt threw a fourth-quarter TD pass to Trey&rsquo;Dez Green (AP); Arkansas had tied it 10-10 on Sutton Smith&rsquo;s 79-yard punt return. LSU finished 7-5, 4-5 in the SEC, in Lane Kiffin&rsquo;s first season. Next: bowl selection, Sun Dec 6.','LSU'],
+ ['SMU','Stanford','FINAL (Nov 28, Week 13)','Stanford 35, SMU 34','SMU (plevas82) led 34-22 early in the fourth quarter and lost on Davis Warren&rsquo;s 19-yard TD pass to Nico Brown with 1:54 left; Kendrick Raphael was stopped on fourth-and-1 on SMU&rsquo;s last drive (AP). Kevin Jennings threw for 325 yards and 2 TD and ran for another, and SMU won the turnover battle 3-0. SMU finished 7-5, 5-4 in the ACC. Next: bowl selection, Sun Dec 6.','SMU'],
+ ['Notre Dame','Syracuse','FINAL (Nov 28, Week 13)','Notre Dame 52, Syracuse 17','Notre Dame (Cignatty, CFP No. 4) scored touchdowns on its first seven possessions, and Jonaz Walton returned the second-half kickoff 100 yards (AP). CJ Carr threw for 269 yards and 3 TD and ran for another, and Jordan Faison caught 6 passes for 112 yards. Notre Dame finished 11-1 with five straight wins and has no conference title game; it held a first-round bye in the Nov 24 projection. Next: CFP selection, Sun Dec 6.','Notre Dame'],
+ ['Florida','Florida State','FINAL (Fri Nov 27, Week 13)','Florida 26, Florida State 10','Florida (Cignatty, CFP No. 20) beat Florida State for the third straight year and finished 8-4 in Jon Sumrall&rsquo;s first season, after 4-8 in 2025 (AP). Jadan Baugh ran for 77 yards and a TD and became the first Florida back with consecutive 1,000-yard seasons; Patrick Durkin kicked four field goals, and Jayden Woods had 3 sacks. QB Aaron Philo left with an injury; Sumrall had no update (AP). Next: bowl selection, Sun Dec 6.','Florida'],
+ ['Washington','Oregon','FINAL (Nov 28, Week 13, 2OT)','Washington 33, Oregon 27 (2OT)','Oregon (Block, CFP No. 12) lost in double overtime, which kept it out of the Big Ten title game and likely ended its CFP hopes (AP). Oregon tied it 27-27 with 1:09 left on a fourth-and-1 trick play, but Gage Hurych missed the extra point and had a field goal blocked in overtime; Demond Williams Jr. threw 3 TD passes, the last to Decker DeGraaf in the second overtime (AP). Dylan Raiola threw for 214 yards and a TD. Oregon finished 8-4, 6-3. Next: bowl selection, Sun Dec 6.','Oregon'],
+ ['NC State','North Carolina','FINAL (Nov 28, Week 13)','North Carolina 35, NC State 6','NC State (Block) needed a win for bowl eligibility and lost to its rival for the first time in six meetings (AP). CJ Bailey threw three second-half interceptions, Jaden Jefferson returned the second-half kickoff 100 yards for North Carolina, and freshman Travis Burgess threw for 373 yards and 3 TD. NC State finished 5-7, 3-6 in the ACC, under interim coach Todd Goebbel; its season is over.','NC State']
 ];
 /* POOL TITLE ODDS: national-championship futures, American odds, ONE book only (don't mix books - each book
-   has its own margin). Source: DraftKings board in FOX Sports' "2026 CFP Title Odds" story, "as of Nov. 15"
-   (page modified 10:36am ET Sun Nov 15, so before Oklahoma-Ole Miss kicked off). Book changed from FanDuel (Nov 8)
-   because no post-Week 11 FanDuel board was found. The story's text matches its table (Georgia +200, Notre Dame
-   +425, Alabama +620, Texas +900, Indiana and Miami +1000, Utah +2800, Wake Forest and UCLA +3000, Tennessee
-   +4400, Ole Miss +6000). It lists 16 teams; every other team counts as ~0. */
+   has its own margin). Source: FanDuel board in Sports Illustrated's "Alabama's National Championship, College
+   Football Playoff Odds Tank After Shocking Loss to Auburn" (published 6:33am CT Sun Nov 29, after all rivalry-week
+   games). Same book as the Nov 22 board. The story's prose matches its list (Alabama +2700, from +500; "just four
+   teams have better than 16/1"; "14 teams set at +25000 or shorter"). It lists 14 teams; every other team counts
+   as ~0. "Miami (FL)" on the board is Miami. */
 var TITLE_ODDS={
- asof:'DraftKings national-title odds via FOX Sports, Sun Nov 15 (after Saturday&rsquo;s Week 11 games, before Oklahoma beat Ole Miss on Sunday). DraftKings lists 16 teams; every other team counts as ~0, including drafted LSU, USC, Florida, Oklahoma, Penn State, Michigan, Colorado, SMU, NC State and Texas A&amp;M.',
- board:[['Georgia',200],['Notre Dame',425],['Alabama',620],['Texas',900],['Miami',1000],['Indiana',1000],
-  ['Utah',2800],['Wake Forest',3000],['UCLA',3000],['Tennessee',4400],['Oregon',4800],['Ole Miss',6000],
-  ['Ohio State',7000],['Texas Tech',8000],['BYU',8000],['Iowa',10000]]
+ asof:'FanDuel national-title odds via Sports Illustrated, Sun Nov 29 (after all of rivalry week&rsquo;s games). FanDuel lists 14 teams; every other team counts as ~0, including drafted Oregon, Ohio State, LSU, Florida, Oklahoma, Ole Miss, Penn State, Michigan, Colorado, SMU, NC State and Texas A&amp;M.',
+ board:[['Georgia',140],['Notre Dame',330],['Texas',650],['Miami',950],['Tennessee',1600],['Indiana',1600],
+  ['Wake Forest',1900],['Utah',2200],['Alabama',2700],['Iowa',4500],['Texas Tech',4500],['BYU',6000],
+  ['USC',17500],['Boise State',25000]]
 };
 /* DRAFT POOL: the pool has exactly one winner &mdash; whichever drafter&rsquo;s team wins the CFP National
    Championship. No tiebreaker, no second place; if no drafted team wins the title, the pool has no winner
    that season. Total Wins below is a leaderboard only and does not decide the pool.
    All 21 of 21 picks confirmed. Rosters and drafter labels are frozen; only the trailing win counts move.
-   Win totals reflect games played through Sunday Nov 15 - Week 11 is complete for every drafted team
-   (Ole Miss-Oklahoma was played Sunday). Records cross-checked against ESPN's standings feed.
-   Totals: GoBuffs! 4+6+6=16, Fck Cancer! 7+6+4=17, NotGamblingNCAA 8+9+8=25, Push the Button 9+7+5=21,
-   plevas82 9+6+7=22, Cignatty 9+9+6=24, Block 7+8+4=19. */
+   Win totals reflect games played through Saturday Nov 28 - Week 13 (the last regular-season weekend) is
+   complete for every drafted team. Records cross-checked against ESPN's standings feed and the Week 13 scores
+   (Notre Dame 11-1 per the scoreboard). Totals: GoBuffs! 5+8+8=21, Fck Cancer! 8+7+4=19,
+   NotGamblingNCAA 10+11+10=31, Push the Button 11+9+6=26, plevas82 11+7+7=25, Cignatty 11+10+8=29,
+   Block 8+9+5=22. */
 var DRAFT={
  metric:'Combined regular-season wins &mdash; leaderboard only. The pool has one winner: whichever drafter&rsquo;s team wins the CFP National Championship. No tiebreaker, no second place; if no drafted team wins it, the pool has no winner.',
- status:'Draft complete &mdash; all 21 of 21 picks in. Week 11 is complete, and its four Pool Matchups went to NotGamblingNCAA twice (Texas over LSU, Tennessee over Texas A&amp;M), Cignatty (Indiana over USC) and Block (Oregon over Michigan). NotGamblingNCAA leads with 25 wins; Cignatty has 24, plevas82 22, Push the Button 21, Block 19, Fck Cancer! 17 and GoBuffs! 16.',
+ status:'Draft complete &mdash; all 21 of 21 picks in. Week 13 is complete, and its two Pool Matchups went to NotGamblingNCAA (Texas over Texas A&amp;M) and Fck Cancer! (Ohio State over Michigan). Next is the SEC title game, a Pool Matchup: Texas vs Georgia. NotGamblingNCAA leads with 31 wins; Cignatty has 29, Push the Button 26, plevas82 25, Block 22, GoBuffs! 21 and Fck Cancer! 19. Texas, Georgia, Texas Tech, Miami and Indiana still play conference title games.',
  drafters:[
-  ['GoBuffs!',[['Colorado',''],['Ole Miss',''],['Oklahoma','']],16],
-  ['Fck Cancer!',[['Ohio State',''],['Penn State',''],['Texas A&amp;M','']],17],
-  ['NotGamblingNCAA',[['Texas',''],['Texas Tech',''],['Tennessee','']],25],
-  ['Push the Button',[['Miami',''],['USC',''],['Michigan','']],21],
-  ['plevas82',[['Georgia',''],['LSU',''],['SMU','']],22],
-  ['Cignatty',[['Notre Dame',''],['Indiana',''],['Florida','']],24],
-  ['Block',[['Oregon',''],['Alabama',''],['NC State','']],19]
+  ['GoBuffs!',[['Colorado',''],['Ole Miss',''],['Oklahoma','']],21],
+  ['Fck Cancer!',[['Ohio State',''],['Penn State',''],['Texas A&amp;M','']],19],
+  ['NotGamblingNCAA',[['Texas',''],['Texas Tech',''],['Tennessee','']],31],
+  ['Push the Button',[['Miami',''],['USC',''],['Michigan','']],26],
+  ['plevas82',[['Georgia',''],['LSU',''],['SMU','']],25],
+  ['Cignatty',[['Notre Dame',''],['Indiana',''],['Florida','']],29],
+  ['Block',[['Oregon',''],['Alabama',''],['NC State','']],22]
  ]
 };
 var NEWS={
  stories:[
-  ['Aiden Flora runs for 216','Aiden Flora ran for 216 yards and three first-quarter touchdowns in Iowa State&rsquo;s 41-13 win over Cincinnati. He has 1,335 rushing yards and 12 TD this season at 7.2 a carry and is averaging 206.3 yards over his last three games; one more win makes Iowa State bowl eligible.'],
-  ['Indiana wins with Grant Wilson','Indiana (Cignatty) beat USC (Push the Button) 27-13 as Grant Wilson threw for 305 yards and 2 TD in his first start. Curt Cignetti has not said who starts at Washington.'],
-  ['Oregon and Tennessee win Pool Matchups','Dylan Raiola threw 4 TD passes in Oregon&rsquo;s 31-7 win over Michigan, and Cooper Ranvier kicked five field goals in Tennessee&rsquo;s 22-7 win at Texas A&amp;M.'],
-  ['Ground stop moves Ole Miss-Oklahoma to Sunday','A nationwide FAA ground stop on Friday delayed team travel. Oklahoma beat Ole Miss 24-17 on Sunday, and Utah arrived in Tucson on game day and won 40-39 at Arizona.'],
-  ['Colorado beats No. 14 Houston','Colorado scored 28 straight points and ran for 249 yards in a 42-32 win, its first over an AP top-15 team since 2007.'],
-  ['Penn State is bowl eligible','Penn State routed Minnesota 42-14 behind Rocco Becht&rsquo;s 3 TD passes for its third straight win.'],
-  ['Florida knocks off Kentucky','Florida (Cignatty) won 21-14 at Kentucky behind Aaron Philo&rsquo;s 102 rushing yards. Kentucky has lost two straight and fell from No. 11 to No. 16, out of the field, in the Nov 17 ranking.'],
-  ['Heisman: Jeremiah Smith back on top','Smith is -182 at BetMGM after breaking the Big Ten career receiving-yards record. Darian Mensah is +350, Devon Dampier +500 and CJ Carr +1000.'],
-  ['Georgia shortens to +200','On DraftKings, Georgia is +200 to win the title, ahead of Notre Dame (+425), Alabama (+620) and Texas (+900); Indiana and Miami are +1000.'],
-  ['Toney out for the regular season','Miami WR Malachi Toney has a high-ankle sprain that needed surgery; he is expected to miss the rest of the regular season, and Miami hopes to have him back for the CFP.'],
-  ['Texas wins at the buzzer','Arch Manning&rsquo;s 4-yard TD pass to Raleek Brown with 3 seconds left gave Texas (NotGamblingNCAA) a 22-21 Pool Matchup win at LSU (plevas82). Jelani McDonald intercepted Sam Leavitt three times.'],
-  ['Third CFP ranking: same top four','Georgia, Utah, Alabama and UCLA keep the byes. Texas moved up to No. 5 and Indiana to No. 8, so Tennessee at Indiana would be a first-round Pool Matchup. Kentucky fell from 11 to 16, Wake Forest is the last team in at No. 11, and Texas Tech is the first team out at No. 12. Oklahoma (No. 22) and Florida (No. 24) entered the ranking; LSU dropped out.'],
-  ['Week 12: three Pool Matchups','LSU at Tennessee, Texas A&amp;M at Oklahoma and SMU at Notre Dame, all Saturday Nov 21. Michigan hosts unbeaten UCLA, and Iowa State plays at UCF on Friday.']
+  ['Aiden Flora&rsquo;s record-setting season','Flora ran for 208 yards in a 38-20 win over Kansas State that made Iowa State bowl eligible. His 1,714 yards lead the nation, and his six 60-plus-yard TD runs are a Big 12 record (AP).'],
+  ['Iowa State vs Penn State in a bowl?','CBS Sports projects Iowa State against Matt Campbell&rsquo;s Penn State (Fck Cancer!) in the Cactus Bowl on Dec. 26. Bowls are announced Dec. 6.'],
+  ['Indiana reaches the Big Ten title game','Indiana (Cignatty) beat Purdue 41-14 and got in when Washington beat Oregon. It plays UCLA on Dec. 5, and a win means an automatic CFP bid.'],
+  ['Auburn stuns Alabama','Alabama (Block) lost the Iron Bowl 30-23 at home, which probably cost it a CFP spot (AP).'],
+  ['Pool Matchups: Texas, Ohio State','Texas (NotGamblingNCAA) beat Texas A&amp;M 16-6 to clinch an SEC title-game spot; Ohio State (Fck Cancer!) beat Michigan (Push the Button) 45-0.'],
+  ['The SEC title game is a Pool Matchup','plevas82&rsquo;s Georgia vs NotGamblingNCAA&rsquo;s Texas, Sat Dec 5 in Atlanta. Georgia is a 9.5-point favorite.'],
+  ['Penn State comes back at Maryland','Penn State (Fck Cancer!) rallied from 23-3 down and won 27-26 on a field goal with 2 seconds left.'],
+  ['Colorado finishes 5-7','Colorado (GoBuffs!) ran for 306 yards in a 47-28 win over UCF.'],
+  ['Heisman: Smith at about -5000','Jeremiah Smith set the Big Ten record with his 20th TD catch; Devon Dampier is +2000 at BetMGM.'],
+  ['Georgia +140 on FanDuel','FanDuel has Georgia at +140, ahead of Notre Dame (+330), Texas (+650) and Miami (+950). Indiana and Tennessee are +1600; Alabama fell to +2700.'],
+  ['What&rsquo;s next','The fifth CFP ranking comes out Tuesday Dec 1, the title games are Dec 4-5, and the field is set Sunday Dec 6.']
  ],
  watch:[
   ['ESPN College Football','https://www.espn.com/college-football/','Scores, rankings, and recaps'],
@@ -475,86 +448,86 @@ var NEWS={
   ['AP Top 25','https://apnews.com/hub/ap-top-25-college-football-poll','The weekly AP poll'],
   ['The Athletic - CFB','https://www.nytimes.com/athletic/college-football/','Analysis and features']
  ],
- outlook:'Week 11&rsquo;s four Pool Matchups went to NotGamblingNCAA twice (Texas over LSU on a last-second touchdown, Tennessee over Texas A&amp;M), Cignatty (Indiana over USC) and Block (Oregon over Michigan). NotGamblingNCAA leads the wins table with 25, ahead of Cignatty at 24. A Friday FAA ground stop pushed Ole Miss-Oklahoma to Sunday, and Oklahoma won. Colorado upset No. 14 Houston, and Iowa State and Penn State won easily. On DraftKings, Georgia (+200) and Notre Dame (+425) are the title favorites. The third CFP ranking (Nov 17) kept the same top four, and seven drafted teams are still in the field. <b>Next up: three Pool Matchups on Saturday Nov 21 &mdash; LSU at Tennessee, Texas A&amp;M at Oklahoma and SMU at Notre Dame. Michigan hosts unbeaten UCLA.</b>'
+ outlook:'Aiden Flora finished the regular season as the nation&rsquo;s leading rusher with 1,714 yards, and Iowa State is bowl eligible &mdash; possibly against Matt Campbell&rsquo;s Penn State in the Cactus Bowl, per CBS Sports&rsquo; projection. Rivalry week reshaped the CFP race again: Alabama lost the Iron Bowl to Auburn, UCLA lost 45-10 to USC, and Oregon lost to Washington in double overtime, which sent Indiana to the Big Ten title game against UCLA. The two Pool Matchups went to NotGamblingNCAA (Texas) and Fck Cancer! (Ohio State, 45-0 over Michigan). NotGamblingNCAA leads the wins table with 31, ahead of Cignatty at 29. On FanDuel, Georgia (+140) and Notre Dame (+330) are the title favorites. <b>Next up: the fifth CFP ranking on Tuesday Dec 1, then championship week, with a Pool Matchup in the SEC title game &mdash; Texas vs Georgia &mdash; plus Texas Tech vs Utah, Miami vs Wake Forest and Indiana vs UCLA. The field is set Sunday Dec 6.</b>'
 };
 
 /* POOL ODDS MODEL DATA - generated by tools/pool_odds_fetch.js. Do not edit by hand; rerun the tool.
-   Formats are described at the top of that tool. 138 FBS teams, 372 games (133 unplayed). */
-var POOL_DATE="2026-11-17";
-var POOL_ASOF="ESPN FPI ratings (updated 2026-11-17) and ESPN scoreboard results, pulled Nov 17, 2026, 9:25 PM CT";
+   Formats are described at the top of that tool. 138 FBS teams, 310 games (11 unplayed). */
+var POOL_DATE="2026-11-30";
+var POOL_ASOF="ESPN FPI ratings (updated 2026-11-30) and ESPN scoreboard results, pulled Nov 30, 2026, 12:28 PM CT";
 var POOL_RATINGS={
- "Air Force":-1.9,"Akron":-23.6,"Alabama":24.8,"App State":-10.6,
- "Arizona":13.1,"Arizona State":3.3,"Arkansas":3.8,"Arkansas State":-11,
- "Army":-2.7,"Auburn":10.1,"BYU":16,"Ball State":-21.4,
- "Baylor":10.9,"Boise State":11.6,"Boston College":-4.5,"Bowling Green":-17.5,
- "Buffalo":-11.4,"California":-8,"Central Michigan":-12,"Charlotte":-20.8,
- "Cincinnati":2.1,"Clemson":4.7,"Coastal Carolina":-11.9,"Colorado":0.5,
- "Colorado State":-16.3,"Delaware":-9,"Duke":13.4,"East Carolina":-4.6,
- "Eastern Michigan":-18.3,"Florida":12.7,"Florida Atlantic":-7.8,"Florida International":-13,
- "Florida State":7.9,"Fresno State":0.5,"Georgia":28.1,"Georgia Southern":-1.6,
- "Georgia State":-9,"Georgia Tech":-2.3,"Hawai'i":-9.9,"Houston":11.7,
- "Illinois":7.9,"Indiana":21.7,"Iowa":15.2,"Iowa State":4.6,
- "Jacksonville State":-5.6,"James Madison":2.1,"Kansas":6,"Kansas State":1.6,
- "Kennesaw State":-11.1,"Kent State":-24,"Kentucky":10.4,"LSU":22,
- "Liberty":3.1,"Louisiana":-3.3,"Louisiana Tech":1,"Louisville":15.2,
- "Marshall":-15.9,"Maryland":-2.5,"Massachusetts":-16.5,"Memphis":3.7,
- "Miami":25.8,"Miami (OH)":-9,"Michigan":8,"Michigan State":1.8,
- "Middle Tennessee":-15.1,"Minnesota":0.4,"Mississippi State":4,"Missouri":11.9,
- "Missouri State":-16,"NC State":-0.9,"Navy":-4.2,"Nebraska":14.2,
- "Nevada":-8.4,"New Mexico":6.4,"New Mexico State":-15.5,"North Carolina":9.2,
- "North Dakota State":0.9,"North Texas":2.2,"Northern Illinois":-22.2,"Northwestern":12.8,
- "Notre Dame":27.4,"Ohio":-9.7,"Ohio State":24.1,"Oklahoma":13.7,
- "Oklahoma State":12.1,"Old Dominion":-15.3,"Ole Miss":17.7,"Oregon":20.6,
- "Oregon State":2.3,"Penn State":13,"Pittsburgh":7.2,"Purdue":1,
- "Rice":-14.9,"Rutgers":-6.5,"SMU":8.6,"Sacramento State":-29.2,
- "Sam Houston":-22,"San Diego State":-7.8,"San José State":-13.1,"South Alabama":-9.4,
- "South Carolina":10.8,"South Florida":-3.2,"Southern Miss":-16.2,"Stanford":-6.9,
- "Syracuse":2,"TCU":7.8,"Temple":-12.5,"Tennessee":19.6,
- "Texas":24,"Texas A&amp;M":11.8,"Texas State":3,"Texas Tech":16.8,
- "Toledo":-3.2,"Troy":-12.3,"Tulane":-9.7,"Tulsa":0.5,
- "UAB":-11.5,"UCF":2.1,"UCLA":12.7,"UConn":-3.9,
- "UL Monroe":-24.1,"UNLV":-3.6,"USC":14.1,"UTEP":-24.5,
- "UTSA":-1.8,"Utah":18.9,"Utah State":-5.7,"Vanderbilt":1.3,
- "Virginia":4.2,"Virginia Tech":2,"Wake Forest":20.2,"Washington":7.3,
- "Washington State":-4.9,"West Virginia":0.9,"Western Kentucky":-14.3,"Western Michigan":-2.7,
- "Wisconsin":8.1,"Wyoming":-11.1
+ "Air Force":-1.1,"Akron":-22.8,"Alabama":22.7,"App State":-11.5,
+ "Arizona":13.1,"Arizona State":3,"Arkansas":2.4,"Arkansas State":-12.4,
+ "Army":-2.9,"Auburn":11.6,"BYU":16.7,"Ball State":-21.1,
+ "Baylor":10.4,"Boise State":9.4,"Boston College":-4.9,"Bowling Green":-18.2,
+ "Buffalo":-10.5,"California":-6.9,"Central Michigan":-13.2,"Charlotte":-20.5,
+ "Cincinnati":1.5,"Clemson":5.9,"Coastal Carolina":-14.7,"Colorado":1.1,
+ "Colorado State":-15.4,"Delaware":-9.3,"Duke":10.6,"East Carolina":-6.4,
+ "Eastern Michigan":-17.9,"Florida":13.3,"Florida Atlantic":-4.6,"Florida International":-13.3,
+ "Florida State":4.2,"Fresno State":-1.6,"Georgia":30,"Georgia Southern":2.5,
+ "Georgia State":-9.1,"Georgia Tech":-4.9,"Hawai'i":-11.7,"Houston":11.4,
+ "Illinois":5.9,"Indiana":21.1,"Iowa":17.3,"Iowa State":3.4,
+ "Jacksonville State":-5.1,"James Madison":5,"Kansas":6.9,"Kansas State":0.8,
+ "Kennesaw State":-10.2,"Kent State":-24.5,"Kentucky":9.7,"LSU":20.7,
+ "Liberty":4.4,"Louisiana":-3.3,"Louisiana Tech":-0.1,"Louisville":15.1,
+ "Marshall":-15.1,"Maryland":-1.6,"Massachusetts":-16.5,"Memphis":1.1,
+ "Miami":24.4,"Miami (OH)":-8,"Michigan":6.1,"Michigan State":0.3,
+ "Middle Tennessee":-14.3,"Minnesota":0,"Mississippi State":3.2,"Missouri":12.4,
+ "Missouri State":-16.4,"NC State":-0.2,"Navy":-4.3,"Nebraska":13.7,
+ "Nevada":-9.2,"New Mexico":6.5,"New Mexico State":-17.2,"North Carolina":8.4,
+ "North Dakota State":-0.6,"North Texas":1.4,"Northern Illinois":-20.9,"Northwestern":12.2,
+ "Notre Dame":28.1,"Ohio":-9.8,"Ohio State":24.6,"Oklahoma":14.9,
+ "Oklahoma State":11.2,"Old Dominion":-16,"Ole Miss":18.5,"Oregon":19.8,
+ "Oregon State":3.6,"Penn State":11.2,"Pittsburgh":2.5,"Purdue":-1.1,
+ "Rice":-15.1,"Rutgers":-5.1,"SMU":7.4,"Sacramento State":-28.2,
+ "Sam Houston":-22.3,"San Diego State":-6.6,"San José State":-12.7,"South Alabama":-9.3,
+ "South Carolina":9.2,"South Florida":-4.9,"Southern Miss":-14.8,"Stanford":-5.1,
+ "Syracuse":-0.1,"TCU":6.3,"Temple":-11.9,"Tennessee":18.9,
+ "Texas":25.1,"Texas A&amp;M":10.5,"Texas State":3.6,"Texas Tech":17.7,
+ "Toledo":-3.1,"Troy":-15,"Tulane":-9.3,"Tulsa":-0.1,
+ "UAB":-11.6,"UCF":2.7,"UCLA":10,"UConn":-3.8,
+ "UL Monroe":-23.5,"UNLV":-3.3,"USC":16,"UTEP":-26.7,
+ "UTSA":-1.4,"Utah":19.8,"Utah State":-4.6,"Vanderbilt":1.6,
+ "Virginia":6.5,"Virginia Tech":0.9,"Wake Forest":21,"Washington":9.4,
+ "Washington State":-5.9,"West Virginia":1,"Western Kentucky":-15.2,"Western Michigan":-4.5,
+ "Wisconsin":10.9,"Wyoming":-11.1
 };
 var POOL_TEAMS={
- "Air Force":["MW",8,2,4,2],"Akron":["MAC",1,9,0,6],"Alabama":["SEC",8,2,6,2],"App State":["Sun Belt",6,4,3,3],
- "Arizona":["Big 12",7,3,4,3],"Arizona State":["Big 12",6,4,4,3],"Arkansas":["SEC",4,6,2,5],"Arkansas State":["Sun Belt",4,6,2,4],
- "Army":["American",5,4,4,2],"Auburn":["SEC",6,4,4,4],"BYU":["Big 12",8,2,5,2],"Ball State":["MAC",3,8,2,5],
- "Baylor":["Big 12",6,4,4,3],"Boise State":["Pac-12",9,1,6,0],"Boston College":["ACC",4,6,2,4],"Bowling Green":["MAC",3,7,3,3],
- "Buffalo":["MAC",7,3,5,1],"California":["ACC",3,7,2,5],"Central Michigan":["MAC",5,5,3,3],"Charlotte":["American",1,9,1,5],
- "Cincinnati":["Big 12",5,5,2,5],"Clemson":["ACC",6,4,4,3],"Coastal Carolina":["Sun Belt",4,6,3,3],"Colorado":["Big 12",4,6,2,5],
- "Colorado State":["Pac-12",3,7,1,5],"Delaware":["CUSA",5,5,3,3],"Duke":["ACC",7,3,4,3],"East Carolina":["American",6,4,4,2],
- "Eastern Michigan":["MAC",4,7,3,4],"Florida":["SEC",6,4,4,4],"Florida Atlantic":["American",6,4,3,3],"Florida International":["CUSA",4,6,2,4],
- "Florida State":["ACC",5,5,3,4],"Fresno State":["Pac-12",5,5,2,4],"Georgia":["SEC",9,1,7,1],"Georgia Southern":["Sun Belt",6,4,5,1],
- "Georgia State":["Sun Belt",5,5,2,4],"Georgia Tech":["ACC",3,7,2,5],"Hawai'i":["MW",3,7,2,5],"Houston":["Big 12",7,3,4,3],
- "Illinois":["Big Ten",6,4,4,3],"Indiana":["Big Ten",9,1,6,1],"Iowa":["Big Ten",8,2,5,2],"Iowa State":["Big 12",5,5,3,4],
- "Jacksonville State":["CUSA",7,3,5,1],"James Madison":["Sun Belt",8,3,5,2],"Kansas":["Big 12",4,6,2,5],"Kansas State":["Big 12",4,6,1,6],
- "Kennesaw State":["CUSA",4,6,3,3],"Kent State":["MAC",3,8,2,5],"Kentucky":["SEC",7,3,5,3],"LSU":["SEC",6,4,3,4],
- "Liberty":["CUSA",9,1,6,0],"Louisiana":["Sun Belt",7,3,4,2],"Louisiana Tech":["Sun Belt",8,2,6,0],"Louisville":["ACC",7,3,6,2],
- "Marshall":["Sun Belt",5,5,2,4],"Maryland":["Big Ten",4,6,2,5],"Massachusetts":["MAC",5,5,2,4],"Memphis":["American",8,2,5,1],
- "Miami":["ACC",9,1,7,0],"Miami (OH)":["MAC",7,4,5,2],"Michigan":["Big Ten",5,5,2,5],"Michigan State":["Big Ten",3,7,1,6],
- "Middle Tennessee":["CUSA",5,5,3,3],"Minnesota":["Big Ten",5,5,3,4],"Mississippi State":["SEC",4,6,2,6],"Missouri":["SEC",6,4,3,4],
- "Missouri State":["CUSA",4,6,3,3],"NC State":["ACC",4,6,2,5],"Navy":["American",3,6,2,4],"Nebraska":["Big Ten",6,4,3,4],
- "Nevada":["MW",4,6,3,3],"New Mexico":["MW",8,2,5,1],"New Mexico State":["CUSA",3,7,2,4],"North Carolina":["ACC",5,5,2,4],
- "North Dakota State":["MW",8,2,5,2],"North Texas":["American",7,3,5,1],"Northern Illinois":["MW",0,10,0,6],"Northwestern":["Big Ten",6,4,3,4],
- "Notre Dame":["Ind",9,1,0,0],"Ohio":["MAC",8,3,6,1],"Ohio State":["Big Ten",7,3,5,2],"Oklahoma":["SEC",6,4,4,3],
- "Oklahoma State":["Big 12",6,4,4,3],"Old Dominion":["Sun Belt",3,7,2,5],"Ole Miss":["SEC",6,4,4,4],"Oregon":["Big Ten",7,3,5,2],
- "Oregon State":["Pac-12",5,5,3,3],"Penn State":["Big Ten",6,4,3,4],"Pittsburgh":["ACC",6,4,3,4],"Purdue":["Big Ten",3,7,2,5],
- "Rice":["American",1,9,0,6],"Rutgers":["Big Ten",2,8,1,6],"SMU":["ACC",7,3,5,3],"Sacramento State":["MAC",2,9,1,7],
- "Sam Houston":["CUSA",1,9,0,6],"San Diego State":["Pac-12",5,5,4,2],"San José State":["MW",5,6,3,4],"South Alabama":["Sun Belt",5,5,3,3],
- "South Carolina":["SEC",6,4,4,4],"South Florida":["American",6,4,2,4],"Southern Miss":["Sun Belt",3,7,2,4],"Stanford":["ACC",5,5,3,4],
- "Syracuse":["ACC",5,5,3,5],"TCU":["Big 12",5,5,3,4],"Temple":["American",2,8,1,5],"Tennessee":["SEC",8,2,5,2],
- "Texas":["SEC",8,2,5,2],"Texas A&amp;M":["SEC",4,6,1,6],"Texas State":["Pac-12",6,4,4,2],"Texas Tech":["Big 12",9,1,6,1],
- "Toledo":["MAC",8,2,5,1],"Troy":["Sun Belt",4,6,2,4],"Tulane":["American",5,5,3,3],"Tulsa":["American",6,4,3,3],
- "UAB":["American",6,4,4,2],"UCF":["Big 12",5,5,3,4],"UCLA":["Big Ten",10,0,7,0],"UConn":["Ind",5,5,0,0],
- "UL Monroe":["Sun Belt",2,8,2,4],"UNLV":["MW",6,4,4,2],"USC":["Big Ten",7,3,4,3],"UTEP":["MW",1,9,0,6],
- "UTSA":["American",8,2,5,1],"Utah":["Big 12",10,0,7,0],"Utah State":["Pac-12",4,6,3,3],"Vanderbilt":["SEC",4,6,1,6],
- "Virginia":["ACC",5,5,3,4],"Virginia Tech":["ACC",6,4,3,4],"Wake Forest":["ACC",9,1,6,1],"Washington":["Big Ten",6,4,3,4],
- "Washington State":["Pac-12",2,8,1,5],"West Virginia":["Big 12",5,5,2,5],"Western Kentucky":["CUSA",4,6,3,3],"Western Michigan":["MAC",8,3,6,1],
- "Wisconsin":["Big Ten",6,4,4,3],"Wyoming":["MW",7,3,6,1]
+ "Air Force":["MW",9,3,5,3],"Akron":["MAC",2,10,1,7],"Alabama":["SEC",9,3,6,3],"App State":["Sun Belt",7,5,4,4],
+ "Arizona":["Big 12",9,3,6,3],"Arizona State":["Big 12",6,6,4,5],"Arkansas":["SEC",4,8,2,7],"Arkansas State":["Sun Belt",5,7,3,5],
+ "Army":["American",6,5,5,3],"Auburn":["SEC",8,4,5,4],"BYU":["Big 12",10,2,7,2],"Ball State":["MAC",3,9,2,6],
+ "Baylor":["Big 12",6,6,4,5],"Boise State":["Pac-12",10,2,6,1],"Boston College":["ACC",5,7,3,5],"Bowling Green":["MAC",3,9,3,5],
+ "Buffalo":["MAC",9,3,7,1],"California":["ACC",4,8,3,6],"Central Michigan":["MAC",6,6,4,4],"Charlotte":["American",1,11,1,7],
+ "Cincinnati":["Big 12",6,6,3,6],"Clemson":["ACC",8,4,5,3],"Coastal Carolina":["Sun Belt",4,8,3,5],"Colorado":["Big 12",5,7,3,6],
+ "Colorado State":["Pac-12",3,9,1,6],"Delaware":["CUSA",6,6,4,4],"Duke":["ACC",7,5,4,5],"East Carolina":["American",7,5,5,3],
+ "Eastern Michigan":["MAC",5,7,4,4],"Florida":["SEC",8,4,5,4],"Florida Atlantic":["American",8,4,5,3],"Florida International":["CUSA",5,7,3,5],
+ "Florida State":["ACC",5,7,3,5],"Fresno State":["Pac-12",6,6,3,4],"Georgia":["SEC",11,1,8,1],"Georgia Southern":["Sun Belt",8,4,7,1],
+ "Georgia State":["Sun Belt",5,7,2,6],"Georgia Tech":["ACC",3,9,2,6],"Hawai'i":["MW",4,8,2,6],"Houston":["Big 12",9,3,6,3],
+ "Illinois":["Big Ten",6,6,4,5],"Indiana":["Big Ten",10,2,7,2],"Iowa":["Big Ten",10,2,7,2],"Iowa State":["Big 12",6,6,4,5],
+ "Jacksonville State":["CUSA",9,3,7,1],"James Madison":["Sun Belt",9,3,6,2],"Kansas":["Big 12",4,8,2,7],"Kansas State":["Big 12",4,8,1,8],
+ "Kennesaw State":["CUSA",6,6,5,3],"Kent State":["MAC",3,9,2,6],"Kentucky":["SEC",8,4,5,4],"LSU":["SEC",7,5,4,5],
+ "Liberty":["CUSA",11,1,8,0],"Louisiana":["Sun Belt",9,3,6,2],"Louisiana Tech":["Sun Belt",9,3,7,1],"Louisville":["ACC",8,4,7,2],
+ "Marshall":["Sun Belt",7,5,4,4],"Maryland":["Big Ten",4,8,2,7],"Massachusetts":["MAC",6,6,3,5],"Memphis":["American",8,4,5,3],
+ "Miami":["ACC",11,1,9,0],"Miami (OH)":["MAC",8,4,6,2],"Michigan":["Big Ten",6,6,3,6],"Michigan State":["Big Ten",4,8,2,7],
+ "Middle Tennessee":["CUSA",7,5,5,3],"Minnesota":["Big Ten",6,6,4,5],"Mississippi State":["SEC",5,7,2,7],"Missouri":["SEC",7,5,4,5],
+ "Missouri State":["CUSA",4,8,3,5],"NC State":["ACC",5,7,3,6],"Navy":["American",5,6,4,4],"Nebraska":["Big Ten",7,5,4,5],
+ "Nevada":["MW",5,7,4,4],"New Mexico":["MW",10,2,7,1],"New Mexico State":["CUSA",3,9,2,6],"North Carolina":["ACC",6,6,3,5],
+ "North Dakota State":["MW",10,2,6,2],"North Texas":["American",8,4,6,2],"Northern Illinois":["MW",1,11,1,7],"Northwestern":["Big Ten",7,5,4,5],
+ "Notre Dame":["Ind",11,1,0,0],"Ohio":["MAC",8,4,6,2],"Ohio State":["Big Ten",8,4,6,3],"Oklahoma":["SEC",8,4,6,3],
+ "Oklahoma State":["Big 12",8,4,6,3],"Old Dominion":["Sun Belt",3,9,2,6],"Ole Miss":["SEC",8,4,5,4],"Oregon":["Big Ten",8,4,6,3],
+ "Oregon State":["Pac-12",7,5,4,3],"Penn State":["Big Ten",7,5,4,5],"Pittsburgh":["ACC",6,6,3,6],"Purdue":["Big Ten",3,9,2,7],
+ "Rice":["American",2,10,1,7],"Rutgers":["Big Ten",3,9,2,7],"SMU":["ACC",7,5,5,4],"Sacramento State":["MAC",2,10,1,7],
+ "Sam Houston":["CUSA",1,11,0,8],"San Diego State":["Pac-12",6,6,5,2],"San José State":["MW",5,8,3,5],"South Alabama":["Sun Belt",7,5,5,3],
+ "South Carolina":["SEC",6,6,4,5],"South Florida":["American",7,5,3,5],"Southern Miss":["Sun Belt",4,8,3,5],"Stanford":["ACC",7,5,5,4],
+ "Syracuse":["ACC",5,7,3,6],"TCU":["Big 12",5,7,3,6],"Temple":["American",3,9,2,6],"Tennessee":["SEC",10,2,7,2],
+ "Texas":["SEC",10,2,7,2],"Texas A&amp;M":["SEC",4,8,1,8],"Texas State":["Pac-12",7,5,5,2],"Texas Tech":["Big 12",11,1,8,1],
+ "Toledo":["MAC",10,2,7,1],"Troy":["Sun Belt",4,8,2,6],"Tulane":["American",6,6,4,4],"Tulsa":["American",7,5,4,4],
+ "UAB":["American",6,6,4,4],"UCF":["Big 12",6,6,4,5],"UCLA":["Big Ten",10,2,7,2],"UConn":["Ind",7,5,0,0],
+ "UL Monroe":["Sun Belt",2,10,2,6],"UNLV":["MW",8,4,6,2],"USC":["Big Ten",9,3,6,3],"UTEP":["MW",1,11,0,8],
+ "UTSA":["American",10,2,7,1],"Utah":["Big 12",12,0,9,0],"Utah State":["Pac-12",5,7,3,4],"Vanderbilt":["SEC",4,8,1,8],
+ "Virginia":["ACC",7,5,5,4],"Virginia Tech":["ACC",6,6,3,6],"Wake Forest":["ACC",11,1,8,1],"Washington":["Big Ten",8,4,5,4],
+ "Washington State":["Pac-12",3,9,1,6],"West Virginia":["Big 12",5,7,2,7],"Western Kentucky":["CUSA",4,8,3,5],"Western Michigan":["MAC",8,4,6,2],
+ "Wisconsin":["Big Ten",8,4,6,3],"Wyoming":["MW",7,5,6,2]
 };
 var POOL_GAMES=[
  ["401858202","2026-08-29","Virginia","NC State",0,1,1],
@@ -796,138 +769,76 @@ var POOL_GAMES=[
  ["401856863","2026-11-14","Oklahoma State","Texas Tech",0,1,2],
  ["401856864","2026-11-14","Arizona","Utah",0,1,2],
  ["401856887","2026-11-15","Oklahoma","Ole Miss",0,1,1],
- ["401866467","2026-11-18","Massachusetts","Akron",0,1,0],
- ["401866469","2026-11-18","Buffalo","Central Michigan",0,1,0],
- ["401862830","2026-11-19","Temple","Rice",0,1,0],
- ["401856869","2026-11-20","UCF","Iowa State",0,1,0],
- ["401858303","2026-11-20","Duke","Clemson",0,1,0],
- ["401866468","2026-11-20","Toledo","Bowling Green",0,1,0],
- ["401858529","2026-11-20","Michigan State","Oregon",0,1,0],
- ["401864545","2026-11-20","Air Force","UTEP",0,1,0],
- ["401864542","2026-11-20","Wyoming","New Mexico",0,1,0],
- ["401856748","2026-11-21","Florida","Vanderbilt",0,1,0],
- ["401856749","2026-11-21","Ole Miss","Wofford",0,0,0],
- ["401856866","2026-11-21","Kansas","BYU",0,1,0],
- ["401856867","2026-11-21","Cincinnati","Colorado",0,1,0],
- ["401858309","2026-11-21","Boston College","Syracuse",0,1,0],
- ["401858310","2026-11-21","Georgia Tech","Wake Forest",0,1,0],
- ["401858530","2026-11-21","Minnesota","Northwestern",0,1,0],
- ["401858531","2026-11-21","Nebraska","Ohio State",0,1,0],
- ["401858533","2026-11-21","Purdue","Wisconsin",0,1,0],
- ["401862831","2026-11-21","Army","East Carolina",0,1,0],
- ["401862834","2026-11-21","Navy","Memphis",0,1,0],
- ["401862835","2026-11-21","Tulane","North Texas",0,1,0],
- ["401858305","2026-11-21","Virginia","North Carolina",0,1,0],
- ["401856750","2026-11-21","Mississippi State","Tennessee Tech",0,0,0],
- ["401856868","2026-11-21","West Virginia","Houston",0,1,0],
- ["401871080","2026-11-21","Liberty","Western Kentucky",0,1,0],
- ["401856746","2026-11-21","Alabama","Chattanooga",0,0,0],
- ["401862832","2026-11-21","Tulsa","Charlotte",0,1,0],
- ["401871079","2026-11-21","Jacksonville State","Missouri State",0,1,0],
- ["401871081","2026-11-21","Sam Houston","Middle Tennessee",0,1,0],
- ["401858527","2026-11-21","Illinois","Iowa",0,1,0],
- ["401862833","2026-11-21","Florida Atlantic","South Florida",0,1,0],
- ["401869929","2026-11-21","App State","UL Monroe",0,1,0],
- ["401869946","2026-11-21","Louisiana","Coastal Carolina",0,1,0],
- ["401871077","2026-11-21","New Mexico State","Delaware",0,1,0],
- ["401871078","2026-11-21","Kennesaw State","Florida International",0,1,0],
- ["401856747","2026-11-21","Auburn","Samford",0,0,0],
- ["401856754","2026-11-21","Tennessee","LSU",0,1,0],
- ["401856755","2026-11-21","Texas","Arkansas",0,1,0],
- ["401856871","2026-11-21","Baylor","Texas Tech",0,1,0],
- ["401858304","2026-11-21","Florida State","NC State",0,1,0],
- ["401858528","2026-11-21","Michigan","UCLA",0,1,0],
- ["401858532","2026-11-21","Penn State","Rutgers",0,1,0],
- ["401858535","2026-11-21","Washington","Indiana",0,1,0],
- ["401861968","2026-11-21","UConn","Old Dominion",0,0,0],
- ["401856752","2026-11-21","Oklahoma","Texas A&amp;M",0,1,0],
- ["401864543","2026-11-21","North Dakota State","Northern Illinois",0,1,0],
- ["401869953","2026-11-21","Troy","Georgia Southern",0,1,0],
- ["401869958","2026-11-21","Marshall","Georgia State",0,1,0],
- ["401871101","2026-11-21","Southern Miss","South Alabama",0,1,0],
- ["401860920","2026-11-21","Texas State","Washington State",0,1,0],
- ["401858534","2026-11-21","USC","Maryland",0,1,0],
- ["401856865","2026-11-21","Kansas State","Arizona",0,1,0],
- ["401858302","2026-11-21","Miami","Virginia Tech",0,1,0],
- ["401864544","2026-11-21","San José State","UNLV",0,1,0],
- ["401869938","2026-11-21","Louisiana Tech","Arkansas State",0,1,0],
- ["401856751","2026-11-21","Missouri","Kentucky",0,1,0],
- ["401856753","2026-11-21","South Carolina","Georgia",0,1,0],
- ["401858306","2026-11-21","Louisville","Pittsburgh",0,1,0],
- ["401858307","2026-11-21","Notre Dame","SMU",0,0,0],
- ["401858308","2026-11-21","California","Stanford",0,1,0],
- ["401860918","2026-11-21","Fresno State","Colorado State",0,1,0],
- ["401862836","2026-11-21","UAB","UTSA",0,1,0],
- ["401856872","2026-11-21","TCU","Utah",0,1,0],
- ["401860925","2026-11-21","Boise State","San Diego State",0,1,0],
- ["401856870","2026-11-21","Arizona State","Oklahoma State",0,1,0],
- ["401860919","2026-11-21","Oregon State","Utah State",0,1,0],
- ["401864541","2026-11-21","Nevada","Hawai'i",0,1,0],
- ["401866470","2026-11-24","Eastern Michigan","Kent State",0,1,0],
- ["401866471","2026-11-24","Western Michigan","Miami (OH)",0,1,0],
- ["401856879","2026-11-26","Texas Tech","TCU",0,1,0],
- ["401856762","2026-11-27","Ole Miss","Mississippi State",0,1,0],
- ["401858536","2026-11-27","Iowa","Nebraska",0,1,0],
- ["401862840","2026-11-27","UTSA","Tulsa",0,1,0],
- ["401866472","2026-11-27","Akron","Buffalo",0,1,0],
- ["401866473","2026-11-27","Ohio","Toledo",0,1,0],
- ["401869930","2026-11-27","South Alabama","App State",0,1,0],
- ["401856759","2026-11-27","Florida State","Florida",0,0,0],
- ["401862838","2026-11-27","Memphis","Temple",0,1,0],
- ["401864549","2026-11-27","San José State","North Dakota State",0,1,0],
- ["401864546","2026-11-27","New Mexico","Air Force",0,1,0],
- ["401856756","2026-11-27","Texas A&amp;M","Texas",0,1,0],
- ["401858544","2026-11-27","Wisconsin","Minnesota",0,1,0],
- ["401856880","2026-11-27","Utah","West Virginia",0,1,0],
- ["401856757","2026-11-28","Alabama","Auburn",0,1,0],
- ["401856758","2026-11-28","Arkansas","LSU",0,1,0],
- ["401856760","2026-11-28","Georgia","Georgia Tech",0,0,0],
- ["401856761","2026-11-28","Kentucky","Louisville",0,0,0],
- ["401856764","2026-11-28","Clemson","South Carolina",0,0,0],
- ["401856765","2026-11-28","Vanderbilt","Tennessee",0,1,0],
- ["401858312","2026-11-28","Wake Forest","Duke",0,1,0],
- ["401858316","2026-11-28","Stanford","SMU",0,1,0],
- ["401858538","2026-11-28","Indiana","Purdue",0,1,0],
- ["401858541","2026-11-28","Oregon","Washington",0,1,0],
- ["401858311","2026-11-28","Miami","Boston College",0,1,0],
- ["401858313","2026-11-28","North Carolina","NC State",0,1,0],
- ["401858314","2026-11-28","Syracuse","Notre Dame",0,0,0],
- ["401858540","2026-11-28","Ohio State","Michigan",0,1,0],
- ["401861969","2026-11-28","Wyoming","UConn",0,0,0],
- ["401862842","2026-11-28","Charlotte","Navy",0,1,0],
- ["401866474","2026-11-28","Ball State","Central Michigan",0,1,0],
- ["401869954","2026-11-28","Georgia Southern","Louisiana Tech",0,1,0],
- ["401858537","2026-11-28","Northwestern","Illinois",0,1,0],
- ["401862837","2026-11-28","East Carolina","Florida Atlantic",0,1,0],
- ["401870804","2026-11-28","Western Kentucky","Kennesaw State",0,1,0],
- ["401871102","2026-11-28","UL Monroe","Marshall",0,1,0],
- ["401871103","2026-11-28","Old Dominion","Southern Miss",0,1,0],
- ["401856875","2026-11-28","Colorado","UCF",0,1,0],
- ["401856878","2026-11-28","Iowa State","Kansas State",0,1,0],
- ["401862841","2026-11-28","Rice","Army",0,1,0],
- ["401869947","2026-11-28","James Madison","Coastal Carolina",0,1,0],
- ["401869959","2026-11-28","Georgia State","Louisiana",0,1,0],
- ["401871063","2026-11-28","Missouri State","Liberty",0,1,0],
- ["401871082","2026-11-28","Florida International","Sam Houston",0,1,0],
- ["401871083","2026-11-28","Middle Tennessee","New Mexico State",0,1,0],
- ["401858317","2026-11-28","Virginia Tech","Virginia",0,1,0],
- ["401869939","2026-11-28","Arkansas State","Troy",0,1,0],
- ["401856876","2026-11-28","BYU","Cincinnati",0,1,0],
- ["401858539","2026-11-28","Maryland","Penn State",0,1,0],
- ["401858543","2026-11-28","UCLA","USC",0,1,0],
- ["401862839","2026-11-28","South Florida","Tulane",0,1,0],
- ["401864550","2026-11-28","Northern Illinois","UTEP",0,1,0],
- ["401866475","2026-11-28","Bowling Green","Massachusetts",0,1,0],
- ["401871062","2026-11-28","Delaware","Jacksonville State",0,1,0],
- ["401862843","2026-11-28","North Texas","UAB",0,1,0],
- ["401856763","2026-11-28","Missouri","Oklahoma",0,1,0],
- ["401858542","2026-11-28","Rutgers","Michigan State",0,1,0],
- ["401856877","2026-11-28","Oklahoma State","Kansas",0,1,0],
- ["401858315","2026-11-28","California","Pittsburgh",0,1,0],
- ["401856873","2026-11-28","Arizona","Arizona State",0,1,0],
- ["401864548","2026-11-28","UNLV","Nevada",0,1,0],
- ["401856874","2026-11-28","Houston","Baylor",0,1,0],
- ["401864547","2026-11-28","Hawai'i","Sacramento State",0,0,0],
+ ["401856869","2026-11-20","UCF","Iowa State",0,1,1],
+ ["401858303","2026-11-20","Duke","Clemson",0,1,2],
+ ["401858529","2026-11-20","Michigan State","Oregon",0,1,2],
+ ["401856748","2026-11-21","Florida","Vanderbilt",0,1,1],
+ ["401856866","2026-11-21","Kansas","BYU",0,1,2],
+ ["401856867","2026-11-21","Cincinnati","Colorado",0,1,1],
+ ["401858309","2026-11-21","Boston College","Syracuse",0,1,1],
+ ["401858310","2026-11-21","Georgia Tech","Wake Forest",0,1,2],
+ ["401858530","2026-11-21","Minnesota","Northwestern",0,1,1],
+ ["401858531","2026-11-21","Nebraska","Ohio State",0,1,1],
+ ["401858533","2026-11-21","Purdue","Wisconsin",0,1,2],
+ ["401858305","2026-11-21","Virginia","North Carolina",0,1,1],
+ ["401856868","2026-11-21","West Virginia","Houston",0,1,2],
+ ["401858527","2026-11-21","Illinois","Iowa",0,1,2],
+ ["401856754","2026-11-21","Tennessee","LSU",0,1,1],
+ ["401856755","2026-11-21","Texas","Arkansas",0,1,1],
+ ["401856871","2026-11-21","Baylor","Texas Tech",0,1,2],
+ ["401858304","2026-11-21","Florida State","NC State",0,1,2],
+ ["401858528","2026-11-21","Michigan","UCLA",0,1,1],
+ ["401858532","2026-11-21","Penn State","Rutgers",0,1,2],
+ ["401858535","2026-11-21","Washington","Indiana",0,1,1],
+ ["401856752","2026-11-21","Oklahoma","Texas A&amp;M",0,1,1],
+ ["401858534","2026-11-21","USC","Maryland",0,1,1],
+ ["401856865","2026-11-21","Kansas State","Arizona",0,1,2],
+ ["401858302","2026-11-21","Miami","Virginia Tech",0,1,1],
+ ["401856751","2026-11-21","Missouri","Kentucky",0,1,1],
+ ["401856753","2026-11-21","South Carolina","Georgia",0,1,2],
+ ["401858306","2026-11-21","Louisville","Pittsburgh",0,1,1],
+ ["401858308","2026-11-21","California","Stanford",0,1,2],
+ ["401856872","2026-11-21","TCU","Utah",0,1,2],
+ ["401856870","2026-11-21","Arizona State","Oklahoma State",0,1,2],
+ ["401856879","2026-11-26","Texas Tech","TCU",0,1,1],
+ ["401856762","2026-11-27","Ole Miss","Mississippi State",0,1,1],
+ ["401858536","2026-11-27","Iowa","Nebraska",0,1,1],
+ ["401856756","2026-11-27","Texas A&amp;M","Texas",0,1,2],
+ ["401858544","2026-11-27","Wisconsin","Minnesota",0,1,1],
+ ["401856880","2026-11-27","Utah","West Virginia",0,1,1],
+ ["401858311","2026-11-28","Miami","Boston College",0,1,1],
+ ["401858313","2026-11-28","North Carolina","NC State",0,1,1],
+ ["401858540","2026-11-28","Ohio State","Michigan",0,1,1],
+ ["401858537","2026-11-28","Northwestern","Illinois",0,1,1],
+ ["401856758","2026-11-28","Arkansas","LSU",0,1,2],
+ ["401856875","2026-11-28","Colorado","UCF",0,1,1],
+ ["401856878","2026-11-28","Iowa State","Kansas State",0,1,1],
+ ["401858317","2026-11-28","Virginia Tech","Virginia",0,1,2],
+ ["401856876","2026-11-28","BYU","Cincinnati",0,1,1],
+ ["401858312","2026-11-28","Wake Forest","Duke",0,1,1],
+ ["401858316","2026-11-28","Stanford","SMU",0,1,1],
+ ["401858539","2026-11-28","Maryland","Penn State",0,1,2],
+ ["401858543","2026-11-28","UCLA","USC",0,1,2],
+ ["401856763","2026-11-28","Missouri","Oklahoma",0,1,2],
+ ["401858542","2026-11-28","Rutgers","Michigan State",0,1,2],
+ ["401856877","2026-11-28","Oklahoma State","Kansas",0,1,1],
+ ["401856765","2026-11-28","Vanderbilt","Tennessee",0,1,2],
+ ["401858538","2026-11-28","Indiana","Purdue",0,1,1],
+ ["401856757","2026-11-28","Alabama","Auburn",0,1,2],
+ ["401858315","2026-11-28","California","Pittsburgh",0,1,1],
+ ["401858541","2026-11-28","Oregon","Washington",0,1,2],
+ ["401856873","2026-11-28","Arizona","Arizona State",0,1,1],
+ ["401856874","2026-11-28","Houston","Baylor",0,1,1],
+ ["401869535","2026-12-04","Liberty","Jacksonville State",0,2,0],
+ ["401869546","2026-12-04","Georgia Southern","Louisiana Tech",0,2,0],
+ ["401869533","2026-12-04","Utah","Texas Tech",1,2,0],
+ ["401869542","2026-12-04","Boise State","San Diego State",0,2,0],
+ ["401874049","2026-12-04","New Mexico","North Dakota State",0,2,0],
+ ["401858318","2026-12-05","Miami","Wake Forest",1,2,0],
+ ["401869536","2026-12-05","Buffalo","Toledo",1,2,0],
+ ["401869545","2026-12-05","Georgia","Texas",1,2,0],
+ ["401869532","2026-12-05","UTSA","North Texas",0,2,0],
+ ["401869534","2026-12-05","UCLA","Indiana",1,2,0],
  ["401862844","2026-12-12","Army","Navy",1,1,0]
 ];
 /*DATA_END*/
@@ -946,7 +857,7 @@ var POOL_GAMES=[
      Q1 = 1 v F1 winner, Q2 = 4 v F2 winner, Q3 = 3 v F3 winner, Q4 = 2 v F4 winner,
      S1 = Q1 winner v Q2 winner, S2 = Q4 winner v Q3 winner, T = title game.
    Team names must be spelled exactly as in POOL_TEAMS (e.g. 'Texas A&amp;M', 'Miami', 'Ole Miss'). */
-var POOL_SNAPSHOTS=[['2026-11-11',[0.0023,0.0238,0.085,0.1606,0.211,0.2622,0.1757],0.0794],['2026-11-13',[0.0027,0.0246,0.0944,0.1554,0.2116,0.2618,0.1723],0.0772],['2026-11-16',[0,0.0075,0.118,0.1516,0.2289,0.2632,0.1395],0.0913],['2026-11-17',[0,0.0225,0.1157,0.1521,0.2283,0.2522,0.1321],0.0971]];
+var POOL_SNAPSHOTS=[['2026-11-11',[0.0023,0.0238,0.085,0.1606,0.211,0.2622,0.1757],0.0794],['2026-11-13',[0.0027,0.0246,0.0944,0.1554,0.2116,0.2618,0.1723],0.0772],['2026-11-16',[0,0.0075,0.118,0.1516,0.2289,0.2632,0.1395],0.0913],['2026-11-17',[0,0.0225,0.1157,0.1521,0.2283,0.2522,0.1321],0.0971],['2026-11-30',[0,0,0.1723,0.1037,0.2926,0.2579,0.0556],0.1179]];
 var CFP_BRACKET=null;
 /*POOL_RECORDS_END*/
 /* ===== RENDERERS ===== */
@@ -1354,8 +1265,81 @@ function poolTeaserCard(g){
 }
 /* stacked teaser cards for above the Top 25 panel; '' when there are none */
 function poolTeaserBlock(){
- if(!POOL_MATCHUPS.length)return '';
- return '<div style="display:grid;gap:10px;margin-bottom:12px">'+POOL_MATCHUPS.map(poolTeaserCard).join('')+'</div>';
+ /* a Pool Matchup that already has a Championship Week tile is not repeated here */
+ var tw=(typeof TITLE_WEEK!=='undefined'?TITLE_WEEK:[]).map(function(g){return [g.a,g.b].sort().join(' | ');});
+ var list=POOL_MATCHUPS.filter(function(g){return tw.indexOf([g.a,g.b].sort().join(' | '))===-1;});
+ if(!list.length)return '';
+ return '<div style="display:grid;gap:10px;margin-bottom:12px">'+list.map(poolTeaserCard).join('')+'</div>';
+}
+
+/* ===== CHAMPIONSHIP WEEK STRIP (Summary, top) =====
+   One tile per title game in TITLE_WEEK (data block); '' when TITLE_WEEK is empty or missing.
+   Each team row carries its drafter's color. The "pool swing" under each tile is filled in only when the
+   viewer taps the button: it starts the Pool Odds model the same way opening the Pool Odds tab does
+   (nothing is simulated at page load) and then only READS the official run's per-game numbers
+   (ifA/ifB = each owner's chance if the home/away team wins). It draws no extra simulations and
+   changes no odds, picks, settings or records. */
+function twRank(t){for(var i=0;i<AP25.length;i++){if(AP25[i][1]===t)return AP25[i][0];}return 0;}
+function twRec(t){var r=(typeof POOL_TEAMS!=='undefined')&&POOL_TEAMS[t];return r?r[1]+'-'+r[2]:'';}
+function twTeamRow(t){
+ var di=drIdx(t),c=di>=0?DR_COLORS[di%DR_COLORS.length]:'var(--line)',rk=twRank(t);
+ return '<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-left:4px solid '+c+';background:var(--panel2);border-radius:6px">'+tchip(t)+
+  '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+
+  (rk?'<span style="font-size:10.5px;color:var(--mut);font-weight:700">No. '+rk+'</span> ':'')+t+'</div>'+
+  '<div style="font-size:10px;font-weight:700;color:'+(di>=0?c:'var(--mut)')+'">'+(di>=0?DRAFT.drafters[di][0]:'Not drafted')+'</div></div>'+
+  '<div style="font-size:12px;font-weight:800;color:var(--mut)">'+twRec(t)+'</div></div>';
+}
+function titleWeekPanel(){
+ if(typeof TITLE_WEEK==='undefined'||!TITLE_WEEK.length)return '';
+ var tiles=TITLE_WEEK.map(function(g){
+  var da=drIdx(g.a),db=drIdx(g.b),pm=da>=0&&db>=0&&da!==db;
+  return '<div class="panel" style="padding:11px 12px'+(pm?';border-color:var(--gold)':'')+'">'+
+   '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:7px">'+
+   '<span style="font-size:12px;font-weight:900;color:var(--cyan)">'+(g.title||g.conf+' Championship')+'</span>'+
+   (pm?'<span style="font-size:10px;font-weight:800;color:var(--gold)">POOL MATCHUP</span>':'')+'</div>'+
+   '<div style="display:grid;gap:5px">'+twTeamRow(g.a)+twTeamRow(g.b)+'</div>'+
+   '<div style="font-size:10.5px;color:var(--mut);margin-top:7px">'+g.when+' &middot; '+g.where+' &middot; <b style="color:var(--txt)">'+g.line+'</b></div>'+
+   '<div style="font-size:11px;line-height:1.45;margin-top:5px">'+g.stakes+'</div>'+
+   (g.id?'<div id="tw-'+g.id+'"></div>':'')+'</div>';
+ }).join('');
+ /* the swing button appears only if at least one tile names a pool-model game (a POOL_GAMES id, or a
+    CFP bracket slot id such as 'F1' after Selection Day); non-playoff bowls carry no id */
+ var anySwing=TITLE_WEEK.some(function(g){return !!g.id;});
+ return '<div style="margin-bottom:12px"><div class="ptitle" style="color:var(--gold);margin-bottom:8px">'+(typeof TITLE_WEEK_LABEL!=='undefined'?TITLE_WEEK_LABEL:'Championship Week')+'</div>'+
+  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px">'+tiles+'</div>'+
+  (anySwing?'<div id="twNote" style="text-align:center;margin-top:10px"><button data-act="twswing" style="font-size:12px;font-weight:800;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);background:var(--panel)">Show how each result moves the pool odds</button></div>':'')+'</div>';
+}
+/* one game's swing: each owner whose model chance moves by half a point or more, for each result */
+function twSwingHtml(g,ui){
+ var e=null;ui.official.games.forEach(function(x){if(x.id===g.id)e=x;});
+ if(!e||!e.ifA)return '<div style="font-size:10.5px;color:var(--mut);margin-top:6px">No pool-odds numbers for this game.</div>';
+ function side(team,arr){
+  var ch=[];
+  for(var o=0;o<8;o++){var base=o<7?ui.official.owners[o].p:ui.official.none,d=arr[o]-base;if(Math.abs(d)>=0.005)ch.push({o:o,p:arr[o],d:d});}
+  ch.sort(function(x,y){return Math.abs(y.d)-Math.abs(x.d);});
+  var items=ch.map(function(x){
+   var nm=x.o<7?ui.M.ownerNames[x.o]:'No winner',dot=poolDot(x.o<7?DR_COLORS[x.o%DR_COLORS.length]:'var(--mut)');
+   return '<span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:10.5px">'+dot+'<span style="color:var(--mut)">'+nm+'</span> <b>'+poolPct(x.p)+'</b> <span style="color:'+(x.d>0?'var(--green)':'var(--red)')+'">'+(x.d>0?'+':'&minus;')+Math.abs(x.d*100).toFixed(1)+'</span></span>';
+  }).join('');
+  return '<div style="padding:6px 0 0;margin-top:6px;border-top:1px solid var(--line)"><div style="font-size:10.5px;font-weight:800">If '+team+' wins</div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:3px">'+(items||'<span style="font-size:10.5px;color:var(--mut)">No owner moves by half a point.</span>')+'</div></div>';
+ }
+ return side(e.a,e.ifA)+side(e.b,e.ifB);
+}
+function twWire(root){
+ root.addEventListener('click',function(ev){
+  var t=ev.target;
+  while(t&&t!==root&&!(t.getAttribute&&t.getAttribute('data-act')==='twswing'))t=t.parentNode;
+  if(!t||t===root)return;
+  t.disabled=true;t.textContent='Calculating…';
+  setTimeout(function(){
+   poolEnsureStarted();
+   var ui=POOL_UI,note=document.getElementById('twNote');
+   if(!ui.official){note.innerHTML='<div style="font-size:10.5px;color:var(--mut)">Pool odds are not available.</div>';return;}
+   TITLE_WEEK.forEach(function(g){var el=g.id&&document.getElementById('tw-'+g.id);if(el)el.innerHTML=twSwingHtml(g,ui);});
+   note.innerHTML='<div style="font-size:9.5px;color:var(--mut);line-height:1.5;text-align:left">Pool swing: each owner&rsquo;s model chance (the Pool Odds tab&rsquo;s numbers) if that team wins, and the change from today. Changes under half a point are not shown. Model odds, not betting odds.</div>';
+  },30);
+ });
 }
 
 /* ===================== POOL ODDS MODEL =====================
@@ -2254,6 +2238,7 @@ function poolWire(root){
 
 /* ===== MOUNT ===== */
 document.getElementById('tab-summary').innerHTML=statStrip()+
+ titleWeekPanel()+
  '<div style="margin-bottom:12px">'+yourTeamsPanel()+'</div>'+
  poolTeaserBlock()+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px">'+rankingPanel()+storiesPanel()+'</div>'+
@@ -2277,6 +2262,7 @@ document.getElementById('tab-previews').innerHTML=
 /* Pool Odds tab: NOT simulated at page load. The official odds are calculated the first time the tab is opened. */
 document.getElementById('tab-pool').innerHTML=poolPlaceholderHtml();
 poolWire(document.getElementById('tab-pool'));
+twWire(document.getElementById('tab-summary'));
 document.getElementById('tab-drafters').innerHTML=draftersTab();
 document.getElementById('tab-cfp').innerHTML=cfpFieldPanel();
 var btns=document.querySelectorAll('.tabbtn');var map={summary:'tab-summary',pool:'tab-pool',drafters:'tab-drafters',recaps:'tab-recaps',previews:'tab-previews',cfp:'tab-cfp'};
